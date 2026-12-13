@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Owners | Moa docs</title><link rel="canonical" href="https://letmoa.run/docs/owners/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.png" type="image/png"/><meta name="generator" content="Astro v5.18.2"/><meta name="generator" content="Starlight v0.37.7"/><meta property="og:title" content="Owners"/><meta property="og:type" content="article"/><meta property="og:url" content="https://letmoa.run/docs/owners/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A standing agent per codebase: keeps the project book, starts and directs its sessions, and answers what the book already answers."/><meta property="og:site_name" content="Moa docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A standing agent per codebase: keeps the project book, starts and directs its sessions, and answers what the book already answers."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/_astro/index.CPcfFYXZ.css"><script type="module" src="/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-5xz5msqb"> <div class="title-wrapper sl-flex astro-5xz5msqb"> <a href="/" class="home astro-5xz5msqb"> <span class="state-dot astro-5xz5msqb"></span> <span class="brand astro-5xz5msqb">Moa</span> <span class="crumb astro-5xz5msqb">docs</span> </a> </div> <div class="sl-flex print:hidden astro-5xz5msqb"> <site-search class="astro-5xz5msqb astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;Search&#34;}"> <button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">Search</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="Search" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> Cancel </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CJiOmi4V.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-5xz5msqb"> <a class="back astro-5xz5msqb" href="/">letmoa.run</a> <div class="sl-flex social-icons astro-5xz5msqb"> <a href="https://github.com/e-aleixandre/moa" rel="me" class="sl-flex astro-wy4te6ga"><span class="sr-only astro-wy4te6ga">GitHub</span><svg aria-hidden="true" class="astro-wy4te6ga astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a> </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">Select theme</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">Dark</option><option value="light" class="astro-4yphtoen">Light</option><option value="auto" selected class="astro-4yphtoen">Auto</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="1xqad2x" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/" class="large astro-3ii7xxms"> <span class="astro-3ii7xxms">Documentation</span>  </a> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Start here</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/overview/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Overview</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/quickstart/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quickstart</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Using Moa</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/web-ui/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web UI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/owners/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Owners</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/mobile/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Native app</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CLI reference</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Reference</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/configuration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Configuration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tools/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Tools</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/automation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation API</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/recipes/linear/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Recipe: Linear</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Under the hood</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/releases/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Releases</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt"> <a href="https://github.com/e-aleixandre/moa" rel="me" class="sl-flex astro-wy4te6ga"><span class="sr-only astro-wy4te6ga">GitHub</span><svg aria-hidden="true" class="astro-wy4te6ga astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a> </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">Select theme</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">Dark</option><option value="light" class="astro-4yphtoen">Light</option><option value="auto" selected class="astro-4yphtoen">Auto</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#model" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Model</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#loops" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Loops</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#calls-from-an-owner" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Calls from an owner</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#whose-session-is-it" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Whose session is it</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#detaching-a-session" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Detaching a session</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#api" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">API</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#the-interface" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">The interface</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#the-book" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">The book</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#how-the-owner-searches" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">How the owner searches</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#heartbeat" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Heartbeat</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#dreaming-nightly-consolidation-of-the-book-and-the-memory" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Dreaming: nightly consolidation of the book and the memory</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#ownermd" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">OWNER.md</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#building-the-book-the-book-init-skill" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Building the book: the book-init skill</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#keeping-the-book-usable-the-book-tidy-skill" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Keeping the book usable: the book-tidy skill</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#limits-of-this-first-version" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Limits of this first version</span> </a>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#model" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Model</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#loops" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Loops</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#calls-from-an-owner" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Calls from an owner</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#whose-session-is-it" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Whose session is it</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#detaching-a-session" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Detaching a session</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#api" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">API</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#the-interface" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">The interface</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#the-book" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">The book</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#how-the-owner-searches" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">How the owner searches</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#heartbeat" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Heartbeat</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#dreaming-nightly-consolidation-of-the-book-and-the-memory" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Dreaming: nightly consolidation of the book and the memory</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#ownermd" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">OWNER.md</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#building-the-book-the-book-init-skill" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Building the book: the book-init skill</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#keeping-the-book-usable-the-book-tidy-skill" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Keeping the book usable: the book-tidy skill</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#limits-of-this-first-version" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Limits of this first version</span> </a>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">Owners</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <!-- Generated by scripts/sync-docs.mjs from e-aleixandre/moa docs/owners.md. Do not edit here. -->
+<p>An owner is a standing agent for one codebase. It is not a coding session: it
+keeps the project’s <strong>book</strong> (what the project is, what was decided and by
+whom, who asks for what), starts and directs the ordinary sessions working on
+that codebase, receives their reports, and answers the questions the book
+already answers so you don’t have to.</p>
+<p>The problem it solves: with many sessions in flight, decisions made last week
+in one conversation are invisible to a session opened today. An owner is the
+one place that remembers, and every session of the codebase starts with its
+index.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="model">Model</h2><a class="sl-anchor-link" href="#model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Model”</span></a></div>
+<ul>
+<li><strong>One owner per codebase.</strong> A codebase is identified the way memory scopes
+it (<code dir="auto">core.CodebaseKey</code>): every git worktree of the same repository shares
+the owner.</li>
+<li><strong>Every session in that codebase is a child.</strong> Nothing to link: a session
+whose working directory resolves to the codebase starts with the book’s
+index in its prompt, gets a read-only <code dir="auto">book</code> tool, and reports to the owner
+when its run ends, fails, or stops to ask. You can detach a session
+(yours or one the owner launched) (see <a href="#detaching-a-session">Detaching a session</a>).</li>
+<li><strong>The owner’s conversation is a normal session</strong> with <code dir="auto">kind: "owner"</code>,
+hidden from <code dir="auto">GET /api/sessions</code> unless <code dir="auto">?include=owners</code>. It cannot be
+deleted through the generic session route, and an inbox event reaches it only
+as the owner (<code dir="auto">owner_id</code>, or a hook whose target is <code dir="auto">owner</code>), never by its
+<code dir="auto">session_id</code>.</li>
+<li><strong>The book</strong> lives in <code dir="auto">~/.config/moa/codebases/&#x3C;key>/book/</code>. It has no size
+limit. Only <code dir="auto">PROJECT.md</code> (capped at 8 KiB) is injected into prompts: it is
+the index, and pointing at the rest of the book is its job. When the index is
+longer, the injected text ends with an <code dir="auto">[Index cut: N of M bytes shown. …]</code>
+mark that sessions see too (N counts the bytes really kept; the mark fits
+inside the 8 KiB). The owner writes
+the book; you can edit the files directly.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="loops">Loops</h2><a class="sl-anchor-link" href="#loops"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Loops”</span></a></div>
+<p><strong>Owner → sessions</strong>: the <code dir="auto">sessions</code> tool, scoped to the owner’s codebase:
+<code dir="auto">list</code> (which also names live sessions in other directories that no owner
+watches), <code dir="auto">read</code>, <code dir="auto">send</code> (message or steer), <code dir="auto">new</code> (create a child in a
+directory of the codebase and send its first prompt), <code dir="auto">stop</code> (the UI’s Stop, for
+sessions the owner started: it ends the current turn, the session stays open and
+the next <code dir="auto">send</code> resumes it; refused for the user’s sessions), <code dir="auto">close</code> (unload a session
+the owner started, as the UI’s close does: it stays saved and can be reopened;
+refused for the user’s sessions and for one that is working; if the session was
+the executor of an open task, the result says so) and <code dir="auto">answer</code> (resolve a
+pending <code dir="auto">ask_user</code> of a child). <code dir="auto">new</code> accepts <code dir="auto">model: "daybreak"</code> (GPT-6 Sol with
+Daybreak) and fails, creating nothing, when the account’s OpenAI plan login or
+its model catalog does not offer it. <code dir="auto">new</code> needs <code dir="auto">task</code>: the id of an open task on
+the owner’s checklist, or <code dir="auto">"none"</code> for work nobody tracks. <code dir="auto">send</code> accepts
+<code dir="auto">task</code> too, which gives that task to the session it sends to. A task given to
+a session is marked in progress when that session starts a run; <code dir="auto">list</code> shows
+each session’s task, and the owner’s <code dir="auto">tasks list</code> shows each task’s session
+and whether it is working, stopped, or not started yet. <a href="/docs/web-ui/#questions-from-the-agent">Asynchronous questions</a>
+are the default: <code dir="auto">send</code> neither answers nor skips them, and they do not block
+messages. To reply, the owner uses <code dir="auto">answer</code> when its book already contains the
+answer; it does not repeat the question with another <code dir="auto">ask_user</code>, because it
+already reaches you in For you.</p>
+<p>With the blocking question mode, <code dir="auto">send</code> treats a pending question by origin:
+in a session the owner started, it skips an ordinary question (the same answers
+as the <strong>Skip</strong> button) and delivers the message; in a session you started, it
+is refused and names your question. <strong><code dir="auto">requires_tap</code> questions are human-only
+in either mode:</strong> neither <code dir="auto">answer</code> nor an attempted Skip can resolve them,
+and <code dir="auto">send</code> refuses a known blocking tap-only question before queuing its
+message. There is deliberately no permission action:
+approving what a session wants to do stays yours. That is policy for a
+cooperative agent, not a security barrier — the owner has bash like any
+session; what bounds it is the session’s permission mode and allowed paths.</p>
+<p><code dir="auto">read</code> saves tokens without hiding anything: each message is abridged to its
+beginning and end, and the cut is replaced by a notice with how many
+characters are missing and the call that reads them (<code dir="auto">message_id</code>, with
+<code dir="auto">offset</code> to page a message longer than 20,000 characters; <code dir="auto">message_id=last</code>
+is the latest assistant message). Tool calls are left out unless
+<code dir="auto">tools=true</code>, which lists them with abridged arguments and results under the
+same notice.</p>
+<p><strong>Sessions → owner</strong>: reports. A child’s turns produce the same <code dir="auto">done</code>,
+<code dir="auto">failed</code> and <code dir="auto">needs_input</code> outcomes as
+<a href="/docs/automation/#callbacks">automation callbacks</a>, delivered as a report into
+the owner’s conversation (<code dir="auto">custom.source = "report"</code>). Unlike a callback, a
+finished turn does not wait indefinitely for the session to go quiet: it waits
+up to 15 s for background work (subagents, background shell jobs), then
+reports anyway and says how many jobs are still running. When that work ends
+and the session continues on its own, its result arrives as a follow-up of the
+turn already reported. Every report ends with a <code dir="auto">now:</code> line saying whether
+anything still runs and whether the session will continue on its own (idle,
+background jobs, waiting for an answer, stopped by an error, or cut by a moa
+restart, which is not your <strong>Stop</strong>). When a session stops with a task the
+owner gave it still open, the report names the task and asks the owner to
+close it with evidence, send the next step, or comment what it waits for; it
+says so once per stop, not again until the session runs and stops again. If
+moa stopped while such a session was working, the next start tells the owner
+once which tasks lost their session. Reports are
+batched per owner over 60 s; <code dir="auto">failed</code> and <code dir="auto">needs_input</code> flush at once. A long
+run reports <code dir="auto">needs_input</code> every time it becomes blocked again, not only the
+first time; questions raised together are one report. A report is
+written to <code dir="auto">codebases/&#x3C;key>/reports.json</code> before it is queued, and removed
+only once it is in the owner’s transcript on disk, so a restart re-delivers
+rather than loses it.</p>
+<p>What the <strong>user</strong> says inside a session the owner launched (origin <code dir="auto">owner</code>) is
+reported too, as a <code dir="auto">user_said</code> entry: a message typed in its chat, or an answer
+to its <code dir="auto">ask_user</code>. It carries the session id and title and the user’s words
+(abridged at 1500 characters, with how to read the rest). It rides the same 60 s
+batching window, so a burst is one delivery. Only the human is relayed: what an
+agent sends and what the owner itself answers never produce one, nor do sessions
+with origin <code dir="auto">user</code>, the owner’s own conversation, or detached sessions.</p>
+<p>The owner is <strong>never steered</strong>: a batch is delivered only when the owner is
+idle with an empty queue and no background work of its own, otherwise it waits
+for the owner’s run or that work to end. An owner unloaded from memory is
+resumed to receive it.</p>
+<p>Point a hook at the owner and it dispatches.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="calls-from-an-owner">Calls from an owner</h2><a class="sl-anchor-link" href="#calls-from-an-owner"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Calls from an owner”</span></a></div>
+<p>Open <strong>Edit owner › Calls from this owner</strong> to choose how that owner may
+reach you. The choice is saved immediately, separately from Save changes:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Level</th><th>What happens</th></tr></thead><tbody><tr><td><strong>Never</strong> (<code dir="auto">never</code>, the default)</td><td>This owner will not ask to call you; its question is asked in writing instead.</td></tr><tr><td><strong>Ask first</strong> (<code dir="auto">ask_first</code>)</td><td>You get a notification when it wants to talk. Call back if you want; your phone does not ring.</td></tr><tr><td><strong>Ring</strong> (<code dir="auto">ring</code>)</td><td>Your phone rings when it wants to talk. You can answer or choose <strong>Write it instead</strong>.</td></tr></tbody></table>
+<p><strong>Settings › Voice › Calls</strong> holds the global provider/model, allowed hours,
+pause and ring duration, plus a list of owners linking to their own controls.
+Hours default to <strong>Any time</strong>; <strong>From – Until</strong> initially proposes 08:00–22:00
+in your device’s timezone. Ringing defaults to 45 seconds (adjustable from 10
+to 120). With no voice plan signed in, enabling Ask first or Ring requires a
+ready paid provider and your explicit confirmation of its per-minute cost.
+A failed plan does <strong>not</strong> silently fall back to a paid API.</p>
+<p>The owner’s <code dir="auto">request_call</code> takes a one-line <code dir="auto">reason</code>, an optional <code dir="auto">urgency</code>
+and a required <code dir="auto">written_fallback</code> question. It is meant for important work
+blocked on a decision, broken production or a real time window, not every
+finished turn. Each request rings once at most. If it is missed, declined,
+outside allowed hours, paused, disabled or cannot connect through the plan,
+the fallback is asked in writing; with asynchronous questions it returns an
+acknowledgement immediately and the answer arrives later. It must not call
+again about the same unanswered request.</p>
+<p>An owner’s <strong>own asynchronous <code dir="auto">ask_user</code></strong> can also carry a durable call
+deadline. A tap-only question defaults to 15 minutes, adjustable to 5–240 in
+Calls settings; for another question the owner must explicitly set
+<code dir="auto">call_after_minutes</code> (5–240). This respects the owner’s level, allowed hours
+and pause. A deadline outside the window moves to the next allowed window;
+a busy line is deferred, not treated as a missed call. The question shows
+<strong>Calls you in …</strong>, <strong>Calling you…</strong> or <strong>Missed call</strong>. A missed call is not
+retried and leaves the question open.</p>
+<p>Answering, Dismiss, withdrawal or <strong>Don’t call</strong> cancels the pending question
+call; Don’t call leaves the question open. <strong>Stop</strong> also cancels it (and hangs
+up an active escalation), without dismissing the question. Ordinary sessions,
+blocking questions, permissions, <code dir="auto">tasks ask</code> requests and a <code dir="auto">request_call</code>’s
+written fallback do not get this automatic escalation.</p>
+<p><strong>Calling is not authorization.</strong> Whatever needs your authorization still
+needs your tap on screen: a question marked <code dir="auto">requires_tap</code> is closed only by
+your own tap or typed answer. Neither the voice relay, another agent nor automation may
+answer it. Actual tool permissions and passwords keep their own cards.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="whose-session-is-it">Whose session is it</h2><a class="sl-anchor-link" href="#whose-session-is-it"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Whose session is it”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Origin</th><th>Who directs it</th><th>Questions</th></tr></thead><tbody><tr><td><code dir="auto">owner</code></td><td>The owner</td><td>The owner answers what the book or your instructions let it decide.</td></tr><tr><td><code dir="auto">user</code></td><td>The user</td><td>The owner reports what it would propose; it does not answer for the user.</td></tr></tbody></table>
+<p>Sessions with origin <code dir="auto">owner</code> do not appear in the user’s session list. They
+remain available in the owner’s LiveBar and Overview, and can be opened directly.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="detaching-a-session">Detaching a session</h3><a class="sl-anchor-link" href="#detaching-a-session"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Detaching a session”</span></a></div>
+<p>Any session in an owner’s codebase can be detached from the session
+panel (<strong>Detach from <owner></owner></strong>), and reattached the same way. A detached
+session sends that owner no reports, drops out of its row and Overview, and the
+owner’s <code dir="auto">sessions</code> tool only sees that it exists: it cannot read, direct or
+answer it. The choice is stored with the session and survives a restart.
+A detached session the owner launched pushes to you directly, since the
+owner no longer hears it. The owner’s own conversation cannot be detached.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="api">API</h2><a class="sl-anchor-link" href="#api"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “API”</span></a></div>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.kvqfd.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">GET    /api/owners                    list</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">POST   /api/owners                    {root, name, model?, thinking?, avatar?}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">GET    /api/owners/{id}               owner and its session state</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">PATCH  /api/owners/{id}               {name?, avatar?, can_send_tasks_to?: [owner id], call_level?, cost_ack_provider?}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">DELETE /api/owners/{id}               remove owner and its conversation; the book stays</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">GET    /api/owners/{id}/book          the book's files, with sizes</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">GET    /api/owners/{id}/book/{path}   one file's content, and whether it is editable</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">PUT    /api/owners/{id}/book/{path}   replace it — PROJECT.md only, 403 otherwise</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">POST   /api/sessions/{id}/owner       {detached: bool} — detach or reattach a session</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="GET    /api/owners                    listPOST   /api/owners                    {root, name, model?, thinking?, avatar?}GET    /api/owners/{id}               owner and its session statePATCH  /api/owners/{id}               {name?, avatar?, can_send_tasks_to?: [owner id], call_level?, cost_ack_provider?}DELETE /api/owners/{id}               remove owner and its conversation; the book staysGET    /api/owners/{id}/book          the book&#x27;s files, with sizesGET    /api/owners/{id}/book/{path}   one file&#x27;s content, and whether it is editablePUT    /api/owners/{id}/book/{path}   replace it — PROJECT.md only, 403 otherwisePOST   /api/sessions/{id}/owner       {detached: bool} — detach or reattach a session"><div></div></button></div></figure></div>
+<p><code dir="auto">can_send_tasks_to</code> replaces the owners this one may send tasks to without
+asking you (see <a href="/docs/web-ui/#tasks-between-owners">Tasks between owners</a>); it is
+stored in <code dir="auto">owner.json</code>, returned on every owner, and answers <code dir="auto">400</code> for the
+owner itself or an unknown ID. Deleting an owner removes it from every list.
+An older moa that rewrites <code dir="auto">owner.json</code> (a rename, say) drops the list.</p>
+<p><code dir="auto">call_level</code> is <code dir="auto">never</code>, <code dir="auto">ask_first</code> or <code dir="auto">ring</code>, returned on each owner and
+stored in <code dir="auto">owner.json</code>. Without a voice plan, a non-Never level requires
+<code dir="auto">cost_ack_provider</code> naming the ready paid provider; the acknowledgement is
+bound to that provider, not a general approval of paid calls. Missing
+credentials or cost acknowledgement answers <code dir="auto">400</code> without changing the level.</p>
+<p>A detached session lists <code dir="auto">detached_owner_id</code> / <code dir="auto">detached_owner_name</code> in place
+of <code dir="auto">owner_id</code> / <code dir="auto">owner_name</code>. Detaching answers <code dir="auto">409</code> for a session that cannot
+be detached or is busy loading.</p>
+<p>There is deliberately <strong>no</strong> <code dir="auto">children</code> endpoint. Every session carries
+<code dir="auto">owner_id</code> / <code dir="auto">owner_name</code> in <code dir="auto">GET /api/sessions</code>, resolved where its book and
+its reporting were resolved, so a client that holds the roster already knows
+an owner’s children and groups them with the projection it uses for the
+session list. A second, server-side grouping would answer the same question
+from a snapshot taken at a different instant, and the dossier and the sidebar
+would disagree about which session is waiting.</p>
+<p>An owner’s conversation stays out of <code dir="auto">GET /api/sessions</code> unless
+<code dir="auto">?include=owners</code>; the web client asks for them and filters them out of the
+lists of sessions instead, because a conversation you can open has to be in
+the roster to be streamed.</p>
+<p>Creating or deleting an owner answers <code dir="auto">409</code> while sessions of that codebase
+are open: children resolve their owner when they are built, so close or
+finish them first. Open the owner’s conversation with <code dir="auto">/?session=&#x3C;session_id></code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-interface">The interface</h2><a class="sl-anchor-link" href="#the-interface"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The interface”</span></a></div>
+<p>Owners are a <strong>section of the sidebar’s list</strong>, not a mode of it. The segmented
+says how the sessions are ORDERED — Recent or By project — and an owner is not
+an ordering of your sessions, so it never became a third stop there.</p>
+<p>In <strong>Recent</strong> the column reads Owners · Needs attention · Active · Saved.
+Owners, Active and Saved fold away with the project group’s own mechanics
+(chevron, count kept on the folded heading) and the choice is persisted beside
+the folder accordion. Needs attention does not fold: it is a promotion, empty
+when nothing is wrong, and a collapsed alarm is an alarm you have chosen not to
+hear. A folded Owners heading gains one mark — the most urgent thing it is
+hiding, and nothing more.</p>
+<p>In <strong>By project</strong> the owner is the first row of its group, under the heading
+that has just named the project, with an <code dir="auto">owner</code> tag. There is no Owners
+section there: a row printed in a section and again inside its folder is the
+same row twice.</p>
+<p>An owner’s row says its own state and its children’s as two clauses, because
+they are two different conversations. The lead is the owner’s own state (amber
+when it asks, blue when it works, mauve when it wrote something unread); an idle
+owner’s lead is its children’s state in words — <code dir="auto">N working</code> in blue, counting
+a running child even when it has an unread result — and is omitted when none
+of them work. <code dir="auto">N waiting on you</code> is always amber, because it
+is the number that stops work. A parked owner’s row is its name alone. An
+owner <strong>never</strong> rises into Needs attention: it is standing, and a permanent
+row that moves between sections is a row you have to find again every time it
+changes (<code dir="auto">attentionKind</code> in <code dir="auto">data/util/project-sessions.js</code>).</p>
+<p>Each owner carries an <strong>avatar</strong>: a shape × a colour × a tone — 14 shapes, 8
+colours and 3 tones, 336 combinations — chosen in New owner or Edit owner and
+stored as <code dir="auto">avatar:{shape,color,tone?}</code> in <code dir="auto">owner.json</code>. Every part is additive.
+An owner without an avatar gets a deterministic default derived from its
+<code dir="auto">codebase_key</code>, computed identically in <code dir="auto">pkg/owner/avatar.go</code> and
+<code dir="auto">components/Owners/avatar-identity.js</code>; it only ever picks from the first six
+shapes and the default tone, so adding shapes or tones never changes the face of
+an owner that never chose one. <code dir="auto">tone</code> is optional and absent means <code dir="auto">deep</code>, the
+body every owner had before tones existed: <code dir="auto">deep</code> is the colour one step deeper
+than the palette, <code dir="auto">dark</code> deeper still with the chroma kept up so it does not go
+brown, and <code dir="auto">pale</code> light, with the eyes drawn in ink instead of white. None of the
+axes ever carries state: the palette has no amber, red or green in it, because
+those are the product’s state dots, and every tone is one of the same eight hues.</p>
+<p><strong>New owner proposes a face nobody has.</strong> Before you touch anything, the picker
+holds the combination no existing owner wears that stands furthest from all of
+them (a different shape counts most, then how far apart the two body colours
+are), with the project folder breaking ties. You can change any axis. With no
+owners yet, or with every combination taken, it falls back to the deterministic
+default.</p>
+<p>What moves with state is the eyes, and only the eyes, in every tone. Idle looks
+around, working narrows them on a point low and aside, asks opens them wider and
+looks straight at you, saved shuts them and dims the face. The faces are alive,
+in the list too: they blink, idle breathes, and asks gives a small nudge every
+few seconds. All of it runs on one shared timer that sleeps between events, each
+owner on its own slow rhythm, and nothing moves offscreen, in a hidden tab or
+under reduced motion.</p>
+<p><code dir="auto">+ New owner</code> sits at the end of the section and opens a dialog (a bottom
+sheet on a phone), so the list it was launched from stays in view. <strong>Edit
+owner</strong>, in the owner’s Overview, renames it or changes its avatar.</p>
+<p>When nothing is open, moa lands on the most recently active conversation, and
+owners count: a child’s activity is credited to its owner’s conversation, so a
+moa whose only live work belongs to owners opens on that owner rather than on
+the empty state.</p>
+<p>Choosing an owner opens its conversation. Its dossier takes the same zone a
+session’s does, with two tabs: <strong>Overview</strong>, its children grouped as Waiting on
+you / Finished, unread / Working / Idle, each row opening that session; and
+<strong>Book</strong>, the files on disk with <code dir="auto">PROJECT.md</code> raised out of the list because it
+is the one file a child is given. <code dir="auto">PROJECT.md</code> is editable there; the rest is
+read-only, because it is the owner’s own record and a half-edited decision file
+is worse than none.</p>
+<p>A child session wears an <code dir="auto">Owner · &#x3C;name></code> chip in its header, carrying the
+owner’s avatar at 20px, which opens the owner. It is provenance rather than a
+state — no dot and no count — though its eyes are the owner’s, which is useful
+precisely where you are when the owner cannot reach you.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-book">The book</h2><a class="sl-anchor-link" href="#the-book"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The book”</span></a></div>
+<p>The book has a shape, because a sheet nobody recognises is a sheet nobody
+trusts. A new owner seeds this template — one file per part, each explaining
+what belongs in it — and never invents facts to fill it.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">PROJECT.md               the index every session is given (8 KiB)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">OWNER.md                 your instructions for the owner; the book tool refuses to write it</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">areas/README.md          the shape of an area and of a sheet</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">areas/&#x3C;area>/README.md   the area's cover: inspected, gaps, coverage</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">areas/&#x3C;area>/&#x3C;sheet>.md  one feature, in three views</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">work/&#x3C;feature>.md        work on a branch, until it is merged</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">decisions/&#x3C;date>-&#x3C;x>.md  one decision, dated</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">people.md, glossary.md   who asks for what, what the words mean here</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="PROJECT.md               the index every session is given (8 KiB)OWNER.md                 your instructions for the owner; the book tool refuses to write itareas/README.md          the shape of an area and of a sheetareas/<area>/README.md   the area&#x27;s cover: inspected, gaps, coverageareas/<area>/<sheet>.md  one feature, in three viewswork/<feature>.md        work on a branch, until it is mergeddecisions/<date>-<x>.md  one decision, datedpeople.md, glossary.md   who asks for what, what the words mean here"><div></div></button></div></figure></div>
+<p>Nothing under <code dir="auto">areas/</code> is seeded: an example area would be a sheet about
+nothing that the owner has to recognise as fake on every search. The shape is
+explained inside <code dir="auto">areas/README.md</code>, and “the book is still the template” is
+detected by the absence of sheets, not by the absence of the directory.</p>
+<p>A <strong>sheet</strong> carries frontmatter — <code dir="auto">title</code>, <code dir="auto">aliases</code>, <code dir="auto">verified_at</code>, optional
+<code dir="auto">verified_commit</code> — and six sections: <strong>Producto</strong> (why it exists, who asked,
+what was decided), <strong>Uso</strong> (how it is used, screen by screen), <strong>Implementación</strong>
+(entities, tables, services, flows), <strong>Ficheros clave</strong>, <strong>Decisiones que atan</strong>,
+<strong>Deuda</strong>. A feature is not understood until all three views hold; <code dir="auto">unknown</code> is
+a valid value, a guess is not.</p>
+<p>The area is the path: there is no per-area index file to keep in sync, and
+<code dir="auto">list path=areas/erp/</code> reads the titles from the frontmatter.</p>
+<p>Truth in <code dir="auto">areas/</code> is the <strong>canonical branch</strong>, recorded once at creation as
+<code dir="auto">canonical_ref</code> in <code dir="auto">owner.json</code> (<code dir="auto">origin/HEAD</code>, else <code dir="auto">master</code> or <code dir="auto">main</code> if one
+of them exists; empty outside git). It is in the owner’s prompt and in every
+report — <code dir="auto">canonical: master · branch: feat/x</code> — because a branch name alone
+does not say which half of the book a delta belongs to, least of all in a
+worktree. Edit the field by hand when the project’s truth lives elsewhere.
+What a branch changes lives in
+<code dir="auto">work/&#x3C;feature>.md</code> until it is merged — what is being done, what was decided,
+what is missing, and what it will change in <code dir="auto">areas/</code> when it lands. Branches
+stay open for weeks, and that context is knowledge, not a footnote. The owner
+decides which branches deserve a file.</p>
+<p>Every child session is asked to end its final message with a <code dir="auto">## Book delta</code>
+section: one bullet per book file its work changes, or <code dir="auto">none</code>. The server lifts
+that section from the <strong>full</strong> message before it is abridged, and stores it on
+the report together with the session’s <code dir="auto">branch</code>, short <code dir="auto">head</code> and whether
+the tree was <code dir="auto">dirty</code> (three cheap <code dir="auto">git</code> calls, bounded at 3 s). Those three are
+<strong>all-or-none</strong>: if any call fails or times out, the report says <code dir="auto">git: unavailable (position unknown)</code> rather than showing a branch with a clean tree,
+which would read as verified work. A report with no delta is rendered as <code dir="auto">book delta: missing</code>, so the owner asks for it instead of assuming nothing changed.
+The delta is capped at 4 KiB, cut on a rune boundary, and ends with a notice of
+how many characters were cut.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-the-owner-searches">How the owner searches</h2><a class="sl-anchor-link" href="#how-the-owner-searches"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “How the owner searches”</span></a></div>
+<p><code dir="auto">book search</code> is ranked, and scans the book on every call — there is no
+persistent index to disagree with the files you edit by hand. Scoring is BM25
+over weighted fields: <code dir="auto">title</code> and <code dir="auto">aliases</code> count most, then the filename, then
+headings, then the body, and only the body’s length normalizes the score — a
+long sheet does not lose its own title. Accents are folded (<code dir="auto">albaran</code> finds
+<code dir="auto">albarán</code>), Spanish and English stopwords are dropped except <strong>negations</strong>
+(<code dir="auto">sin</code>, <code dir="auto">no</code>, <code dir="auto">not</code>, <code dir="auto">without</code>: “pedidos sin factura” is not “pedidos con
+factura”), prefix matching works in both directions from four letters
+(<code dir="auto">albaran</code> ↔ <code dir="auto">albaranes</code>), and a minimal plural rule (-s, -es) makes <code dir="auto">api</code> find
+<code dir="auto">APIs</code>. Results are ordered by whether they carry every query term, then by
+<strong>score</strong>; what the file is — sheet, index, work file, decision — only breaks a
+tie, so a work file that is exactly what you asked about is not buried.</p>
+<p>A result is a path, a title, the area and one line of evidence; <code dir="auto">limit</code>
+defaults to 10 and caps at 25. The owner reads the sheet the search names; it
+never answers from the list. Hidden files, <code dir="auto">.git</code> and anything that is not
+<code dir="auto">.md</code> are invisible to every walk. A 500-sheet scan is held to a 200 ms (p50)
+budget in the test suite.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="heartbeat">Heartbeat</h2><a class="sl-anchor-link" href="#heartbeat"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Heartbeat”</span></a></div>
+<p>The heartbeat is <strong>off by default</strong>. The evaluator only reads a file’s mtime —
+it cannot tell a job that stalled from one that was deliberately parked or
+already finished — so it stays quiet until the owner asks for it. Turn it on
+in <code dir="auto">owner.json</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#A6E3A1;--1:#2C6E1E">"heartbeat"</span><span style="--0:#CDD6F4;--1:#4C4F69">: </span><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">enabled</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#FAB387;--1:#A54107">true</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="&#x22;heartbeat&#x22;: { &#x22;enabled&#x22;: true }"><div></div></button></div></figure></div>
+<p><code dir="auto">idle_minutes</code> (30) and <code dir="auto">stale_days</code> (7) are the defaults once it is on; set
+them explicitly to override:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#A6E3A1;--1:#2C6E1E">"heartbeat"</span><span style="--0:#CDD6F4;--1:#4C4F69">: </span><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">enabled</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#FAB387;--1:#A54107">true</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">idle_minutes</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#FAB387;--1:#A54107">30</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">stale_days</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#FAB387;--1:#A54107">7</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="&#x22;heartbeat&#x22;: { &#x22;enabled&#x22;: true, &#x22;idle_minutes&#x22;: 30, &#x22;stale_days&#x22;: 7 }"><div></div></button></div></figure></div>
+<p>An owner without a <code dir="auto">heartbeat</code> block, or with the block but no <code dir="auto">enabled</code> key,
+stays off.</p>
+<p>When enabled, every 5 minutes a <strong>deterministic</strong> evaluator (Go, no model)
+looks for facts that are new since the last beat:</p>
+<ul>
+<li>a session blocked on the user for longer than <code dir="auto">idle_minutes</code>, counted from
+when the question or the permission was actually raised — not from the last
+time something was sent to that session;</li>
+<li>a <code dir="auto">work/*.md</code> file untouched for longer than <code dir="auto">stale_days</code>.</li>
+</ul>
+<p>Reports and failures are deliberately not heartbeat facts: the report
+coordinator owns every outcome end to end (it persists, retries and resumes
+them), and a second reader of the same outbox either duplicates the turn or
+announces a failure that was already delivered.</p>
+<p>With no new fact it sends nothing, so a quiet project costs nothing. With one,
+it wakes the owner with an idle-only prompt (<code dir="auto">custom.source = "heartbeat"</code>,
+rendered as an event block) listing the facts and asking for its balance. What
+was already announced is remembered in <code dir="auto">codebases/&#x3C;key>/heartbeat.json</code>, so a
+session that has been waiting since yesterday wakes the owner once, not every
+five minutes. A fact is written down as announced only once the beat is in the
+owner’s transcript <strong>and</strong> the transcript is flushed to disk, so a crash in that
+window retries instead of losing the notice. A busy owner is never steered: the
+facts stay unannounced and the next tick tries again. Reports come first: a beat
+that finds reports waiting delivers them instead and wakes the owner no further.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="dreaming-nightly-consolidation-of-the-book-and-the-memory">Dreaming: nightly consolidation of the book and the memory</h2><a class="sl-anchor-link" href="#dreaming-nightly-consolidation-of-the-book-and-the-memory"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Dreaming: nightly consolidation of the book and the memory”</span></a></div>
+<p>Off by default. With <code dir="auto">"dreaming": {"enabled": true, "hour": 3, "tz": "Europe/Madrid", "budget_usd": 3}</code> in
+<code dir="auto">owner.json</code>, once per civil date after <code dir="auto">hour</code> in <code dir="auto">tz</code> (UTC when empty) moa consolidates the sheets that changed since
+the last night:</p>
+<ul>
+<li>a cheap model reads each changed sheet (and its <code dir="auto">book-tidy</code> parts) and another plans it, both in single calls
+<strong>without tools</strong>: they only answer;</li>
+<li>code rewrites the sheet as <code dir="auto">## Estado actual</code> + the lines that still hold, verbatim, and moves the rest, verbatim,
+to <code dir="auto">archivo/&#x3C;sheet>/&#x3C;date>.md</code>. It proves that every original file rebuilds byte for byte from the two before
+writing, keeps the front matter and title on top, and never touches <code dir="auto">OWNER.md</code>, <code dir="auto">PROJECT.md</code>, <code dir="auto">historico/</code> or an
+existing archive file. A decision that only lives in a sheet gets its own file in <code dir="auto">decisions/</code>, its lines copied
+verbatim;</li>
+<li>decisions are never rewritten. When one changed, the cheap model extracts each decision’s points and the planner
+pairs a decision with a later one that replaces it on the same point. Code checks both quotes against the files and
+writes a <code dir="auto">Superada por</code> header, with both quotes, above the decision’s untouched text; a decision replaced on every
+point moves, as it is, to <code dir="auto">archivo/decisions/</code>. When it cannot tell which one holds, it asks in the morning news;</li>
+<li>the project memory changed since the last night goes through one more call: each fact is kept, moved verbatim to
+<code dir="auto">memory/archivo/&#x3C;date>/</code>, or corrected by appending a dated one-line note after its original bytes (only when its
+<code dir="auto">description</code> still holds; otherwise it is listed for you to review). Archiving or correcting needs a source that
+exists: another fact, a sheet or a decision. A fact marked <code dir="auto">secret: true</code>, or that looks like it holds a
+credential, is never sent to a model nor changed: the news names it by file;</li>
+<li>the book and the project memory are versioned in a local git repository in the codebase directory (one snapshot
+and one commit per night), secrets a fact holds included. A sheet or fact anyone changed during the night is left
+alone; writes through the <code dir="auto">book</code> and <code dir="auto">memory</code> tools wait for the night’s short write section;</li>
+<li>the morning news in For you says what changed, what was skipped, the questions for the user, the cost and the
+commit. The owner undoes a night with <code dir="auto">dreaming_undo</code>; a sheet edited after that night is left as it is;</li>
+<li>a night costs at most <code dir="auto">budget_usd</code> at catalog prices (every call reserves its maximum cost before it is sent);
+what does not fit waits for the next night. A failed night is not retried the same day.</li>
+</ul>
+<p>A night with no changed sheet, decision or fact makes no call and no commit. Search in the <code dir="auto">book</code> tool leaves
+<code dir="auto">archivo/</code> out unless asked with <code dir="auto">include_archive</code>.</p>
+<p>Archived facts leave the memory index and the <code dir="auto">memory</code> tool does not read them: read
+<code dir="auto">memory/archivo/</code> (or the git history) directly, or undo the night.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ownermd">OWNER.md</h2><a class="sl-anchor-link" href="#ownermd"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “OWNER.md”</span></a></div>
+<p><code dir="auto">book/OWNER.md</code> is your half of the contract: what this owner decides and what
+it asks you, how it briefs sessions, what to escalate, tone, conventions. It is read into the owner’s
+prompt through the same loader <code dir="auto">PROJECT.md</code> uses — edit it and a live owner
+picks it up on <code dir="auto">/reload</code> — and the <code dir="auto">book</code> tool <strong>refuses</strong> to write it.
+Instructions an agent can rewrite are not instructions.</p>
+<p>The owner’s built-in prompt describes its role and method, not its permissions:
+what it may do comes from your instructions — your <code dir="auto">AGENTS.md</code> files, OWNER.md
+and the book’s decisions. OWNER.md sits last in its prompt and governs: where it
+differs from the built-in role, the owner follows it. Where nothing covers a
+decision, the owner asks. Tool permissions are the exception: an owner cannot
+approve them, whatever OWNER.md says.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="building-the-book-the-book-init-skill">Building the book: the <code dir="auto">book-init</code> skill</h2><a class="sl-anchor-link" href="#building-the-book-the-book-init-skill"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Building the book: the book-init skill”</span></a></div>
+<p>A new owner starts with an empty book, and the code alone cannot fill it: it
+says what exists, never why it exists or who asked for it. <code dir="auto">book-init</code> is the
+procedure for filling it with you.</p>
+<p>It ships inside the binary and is offered to an owner’s own conversation — it
+means nothing in a session that is writing code, and it is not listed there. The
+owner loads it with <code dir="auto">load_skill</code>; you can start it yourself by typing
+<code dir="auto">/book-init</code> in the owner’s conversation. A copy in
+<code dir="auto">~/.config/moa/skills/book-init/</code> overrides the shipped one, so you can edit the
+procedure without waiting for a release — and, like any skill in your own
+directory, that copy is then visible to your other sessions too.</p>
+<p>What it does:</p>
+<ul>
+<li>One cheap subagent maps the candidate verticals of the project — the tree,
+README, docs, routes — and the owner shows you that map in a single question:
+what is missing, what does not belong, where to start. You are never asked to
+enumerate your own project.</li>
+<li>Then one vertical at a time. Subagents read the code and write drafts to a
+scratch directory outside the book and outside the repository
+(<code dir="auto">~/.cache/moa/book-init/&#x3C;project>/</code>, recorded in <code dir="auto">book/INGEST.md</code>); they
+never write the book. The owner reads the drafts and writes every sheet.</li>
+<li>A sheet is not finished until <em>Producto</em>, <em>Uso</em> and <em>Implementación</em> all
+hold. Whatever the code cannot answer, the owner asks you <strong>the moment the
+question comes up</strong>, one at a time.</li>
+<li><code dir="auto">book/INGEST.md</code> holds the state — areas, answers, what is next — so the work
+survives compaction, a restart, or a week off, and resumes without re-reading
+anything.</li>
+<li>An area closes with its <code dir="auto">README.md</code> (inspected, gaps, <code dir="auto">coverage</code>) and its
+line in <code dir="auto">PROJECT.md</code>. Coverage is per area; there is no completion
+percentage, because there is nothing to measure it against.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="keeping-the-book-usable-the-book-tidy-skill">Keeping the book usable: the <code dir="auto">book-tidy</code> skill</h2><a class="sl-anchor-link" href="#keeping-the-book-usable-the-book-tidy-skill"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Keeping the book usable: the book-tidy skill”</span></a></div>
+<p>Past a few limits a book keeps its information on disk and loses it for
+everyone: sessions get 8192 bytes of <code dir="auto">PROJECT.md</code>, <code dir="auto">read</code> returns 64 KiB of a
+file, and <code dir="auto">search</code> skips files larger than 64 KiB. So the <code dir="auto">book</code> tool says so
+when a <code dir="auto">write</code> or <code dir="auto">append</code> leaves <code dir="auto">PROJECT.md</code> above 7 KiB or any file above
+48 KiB (measured on the final file, in bytes, every time, not just when the line
+is crossed). It only warns: nothing is blocked or removed, and a file edited by
+hand never triggers it.</p>
+<p>The warning points to the built-in <code dir="auto">book-tidy</code> skill (<code dir="auto">/book-tidy</code>, or
+<code dir="auto">load_skill</code> by the owner). Its method: freeze the scope; take a snapshot; split
+files over 48 KiB into literal parts with a movement map and sha256; test
+recovery questions using only what a session has (8 KiB of index, <code dir="auto">search</code>,
+<code dir="auto">read</code>); and never delete or summarize on its own authority: the owner proposes
+a concrete list and you confirm it with a tap. Decisions are never pruned.</p>
+<p>Snapshots go to <code dir="auto">~/.config/moa/codebases/&#x3C;key>/snapshots/&#x3C;UTC>-&#x3C;digest>/</code>, next
+to the book (so they are not searched) and inside moa’s directory (so removing
+moa removes them), directories 0700 and files 0600, with a manifest and a
+restore rehearsal. Retention: always the one before a cleanup until it is
+accepted; otherwise the last 10 and at least 90 days, telling you before any
+purge. Same disk as the book: it guards against a bad edit, not a dead server.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="limits-of-this-first-version">Limits of this first version</h2><a class="sl-anchor-link" href="#limits-of-this-first-version"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Limits of this first version”</span></a></div>
+<ul>
+<li>Only <code dir="auto">PROJECT.md</code> is editable from the interface; the rest of the book is
+edited on disk.</li>
+<li>A live session sees a changed <code dir="auto">PROJECT.md</code> or <code dir="auto">OWNER.md</code> after <code dir="auto">/reload</code>,
+or when it next compacts or starts fresh; new sessions always see the
+current one.</li>
+<li>Reports carry the session’s final message, not the session brief: its
+beginning and end, with a notice of what was cut and how to read it whole.
+A turn that ends without a final message is reported as such, not as a bare
+<code dir="auto">done</code>.</li>
+<li><code dir="auto">canonical_ref</code> is detected once at creation; a repository that later changes
+its default branch needs the field edited by hand.</li>
+<li>Freshness is not checked yet: there is no <code dir="auto">book lint</code>, so a sheet the
+default branch has outgrown is not flagged, and <code dir="auto">verified_commit</code> is written
+by whoever writes the sheet.</li>
+<li>The heartbeat only wakes an owner whose conversation is loaded; it never
+resumes one from disk to tell it something is waiting.</li>
+<li>Ingesting knowledge from past session transcripts is not implemented: the
+book is built from the code and from you.</li>
+</ul> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n"> <a href="https://github.com/e-aleixandre/moa/edit/main/docs/owners.md" class="sl-flex print:hidden astro-eez2twj6"><svg aria-hidden="true" class="astro-eez2twj6 astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a>  </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/docs/web-ui/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Web UI</span> </span> </a> <a href="/docs/mobile/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Native app</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>

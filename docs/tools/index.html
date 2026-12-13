@@ -1,0 +1,668 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Tools | Moa docs</title><link rel="canonical" href="https://letmoa.run/docs/tools/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.png" type="image/png"/><meta name="generator" content="Astro v5.18.2"/><meta name="generator" content="Starlight v0.37.7"/><meta property="og:title" content="Tools"/><meta property="og:type" content="article"/><meta property="og:url" content="https://letmoa.run/docs/tools/"/><meta property="og:locale" content="en"/><meta property="og:description" content="The built-in toolbox, memory, subagents, custom script tools, and the sandbox."/><meta property="og:site_name" content="Moa docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="The built-in toolbox, memory, subagents, custom script tools, and the sandbox."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/_astro/index.CPcfFYXZ.css"><script type="module" src="/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-5xz5msqb"> <div class="title-wrapper sl-flex astro-5xz5msqb"> <a href="/" class="home astro-5xz5msqb"> <span class="state-dot astro-5xz5msqb"></span> <span class="brand astro-5xz5msqb">Moa</span> <span class="crumb astro-5xz5msqb">docs</span> </a> </div> <div class="sl-flex print:hidden astro-5xz5msqb"> <site-search class="astro-5xz5msqb astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;Search&#34;}"> <button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">Search</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="Search" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> Cancel </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CJiOmi4V.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-5xz5msqb"> <a class="back astro-5xz5msqb" href="/">letmoa.run</a> <div class="sl-flex social-icons astro-5xz5msqb"> <a href="https://github.com/e-aleixandre/moa" rel="me" class="sl-flex astro-wy4te6ga"><span class="sr-only astro-wy4te6ga">GitHub</span><svg aria-hidden="true" class="astro-wy4te6ga astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a> </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">Select theme</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">Dark</option><option value="light" class="astro-4yphtoen">Light</option><option value="auto" selected class="astro-4yphtoen">Auto</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="1xqad2x" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/" class="large astro-3ii7xxms"> <span class="astro-3ii7xxms">Documentation</span>  </a> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Start here</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/overview/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Overview</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/quickstart/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quickstart</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Using Moa</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/web-ui/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web UI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/owners/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Owners</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/mobile/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Native app</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CLI reference</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Reference</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/configuration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Configuration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tools/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Tools</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/automation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation API</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/recipes/linear/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Recipe: Linear</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Under the hood</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/releases/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Releases</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt"> <a href="https://github.com/e-aleixandre/moa" rel="me" class="sl-flex astro-wy4te6ga"><span class="sr-only astro-wy4te6ga">GitHub</span><svg aria-hidden="true" class="astro-wy4te6ga astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a> </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">Select theme</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">Dark</option><option value="light" class="astro-4yphtoen">Light</option><option value="auto" selected class="astro-4yphtoen">Auto</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#built-in-tools" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Built-in tools</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#asynchronous-questions" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Asynchronous questions</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#task-lists-and-closing-notes" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Task lists and closing notes</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#tool-selection-guidance" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Tool selection guidance</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#self-documentation" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Self-documentation</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#memory" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Memory</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#bash-persistent-state--background-jobs" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Bash: persistent state &amp; background jobs</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#sandbox" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Sandbox</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#dangerous-command-confirmation" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Dangerous-command confirmation</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#subagents" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Subagents</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#live-sub-conversations" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Live sub-conversations</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#guardrails" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Guardrails</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#cost--persistence" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Cost &amp; persistence</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#history" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">History</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#mcp-tool-search" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">MCP tool search</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#repeated-tool-calls" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Repeated tool calls</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#custom-script-tools" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Custom script tools</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#verify" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Verify</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#verifying-another-repository-or-worktree" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Verifying another repository or worktree</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#passwords-for-one-action" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Passwords for one action</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#commands-run_with_secret" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Commands (run_with_secret)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#web-pages-browser_fill_secret" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Web pages (browser_fill_secret)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#saving-on-the-iphone" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Saving on the iPhone</span> </a>  </li> </ul>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#built-in-tools" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Built-in tools</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#asynchronous-questions" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Asynchronous questions</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#task-lists-and-closing-notes" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Task lists and closing notes</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#tool-selection-guidance" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Tool selection guidance</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#self-documentation" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Self-documentation</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#memory" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Memory</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#bash-persistent-state--background-jobs" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Bash: persistent state &amp; background jobs</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#sandbox" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Sandbox</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#dangerous-command-confirmation" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Dangerous-command confirmation</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#subagents" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Subagents</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#live-sub-conversations" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Live sub-conversations</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#guardrails" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Guardrails</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#cost--persistence" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Cost &amp; persistence</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#history" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">History</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#mcp-tool-search" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">MCP tool search</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#repeated-tool-calls" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Repeated tool calls</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#custom-script-tools" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Custom script tools</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#verify" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Verify</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#verifying-another-repository-or-worktree" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Verifying another repository or worktree</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#passwords-for-one-action" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Passwords for one action</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#commands-run_with_secret" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Commands (run_with_secret)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#web-pages-browser_fill_secret" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Web pages (browser_fill_secret)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#saving-on-the-iphone" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Saving on the iPhone</span> </a>  </li> </ul>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">Tools</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <!-- Generated by scripts/sync-docs.mjs from e-aleixandre/moa docs/tools.md. Do not edit here. -->
+<div class="sl-heading-wrapper level-h2"><h2 id="built-in-tools">Built-in tools</h2><a class="sl-anchor-link" href="#built-in-tools"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Built-in tools”</span></a></div>
+<p>Always registered:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool</th><th>Description</th></tr></thead><tbody><tr><td><code dir="auto">bash</code></td><td>Execute shell commands (streamed, timeout, truncation + spill file). Persists <code dir="auto">cwd</code> and exported env between calls in a session</td></tr><tr><td><code dir="auto">bash_status</code></td><td>Check a background bash job’s status and output</td></tr><tr><td><code dir="auto">bash_wait</code></td><td>Block until a background bash job finishes and return its result</td></tr><tr><td><code dir="auto">bash_cancel</code></td><td>Cancel a running background bash job</td></tr><tr><td><code dir="auto">read</code></td><td>Read text, image and PDF files with offset/limit (PDF needs <code dir="auto">pdftotext</code>). An image goes to the model as vision input and, in the web UI, shows as a thumbnail in the tool’s row (see <a href="/docs/web-ui/#reading-the-transcript">Reading the transcript</a>)</td></tr><tr><td><code dir="auto">write</code></td><td>Create or overwrite files (atomic: temp file + rename)</td></tr><tr><td><code dir="auto">edit</code></td><td>Text replacement that tolerates whitespace/indentation differences; the match must be unique unless <code dir="auto">replaceAll</code> is set (atomic write)</td></tr><tr><td><code dir="auto">multiedit</code></td><td>Atomic batch of edits to a single file</td></tr><tr><td><code dir="auto">apply_patch</code></td><td>Add, delete and update several files in one <code dir="auto">*** Begin Patch</code> block</td></tr><tr><td><code dir="auto">grep</code></td><td>Search file content (prefers <code dir="auto">rg</code> if installed)</td></tr><tr><td><code dir="auto">find</code></td><td>Search files by glob (prefers <code dir="auto">fd</code> if installed; on Debian and Ubuntu, where that program is called <code dir="auto">fdfind</code>, it uses that)</td></tr><tr><td><code dir="auto">ls</code></td><td>List directory contents</td></tr><tr><td><code dir="auto">fetch_content</code></td><td>Fetch a URL and extract readable markdown</td></tr><tr><td><code dir="auto">memory</code></td><td>Search/read/update persistent cross-session notes</td></tr><tr><td><code dir="auto">history</code></td><td>Read-only search of this session’s own original messages. See <a href="#history">History</a></td></tr><tr><td><code dir="auto">subagent</code></td><td>Spawn a child agent (sync or async)</td></tr><tr><td><code dir="auto">subagent_status</code></td><td>Poll async subagent jobs</td></tr><tr><td><code dir="auto">subagent_wait</code></td><td>Block until an async subagent job finishes and return its result</td></tr><tr><td><code dir="auto">subagent_cancel</code></td><td>Cancel a running async subagent</td></tr><tr><td><code dir="auto">subagent_steer</code></td><td>Send instructions or a correction to a subagent that is still running</td></tr><tr><td><code dir="auto">tasks</code></td><td>Your checklist and requests to the owner (<code dir="auto">ask</code>, which does not block you). Shared through the <a href="/docs/web-ui/#tasks">task database</a>; an agent only sees its own checklist and requests. The project’s backlog of undecided ideas belongs to its owner: in an owner’s conversation, <code dir="auto">create</code> with <code dir="auto">place: "backlog"</code> adds an idea, <code dir="auto">claim</code> takes one onto the checklist, and <code dir="auto">list</code> counts them unless asked for <code dir="auto">place: "backlog"</code>. <code dir="auto">create</code> with <code dir="auto">when</code> (plain text: <code dir="auto">in 20m</code>, <code dir="auto">tomorrow at 09:00</code>, <code dir="auto">every monday at 09:00</code>, in English or Spanish) <a href="/docs/web-ui/#scheduled-tasks">schedules</a> the task for this session only: it is read in the timezone of the device that created the session (UTC, said in the result, when unknown), an unqualified hour such as <code dir="auto">at 9</code> is refused with both readings so nothing is scheduled by accident, and <code dir="auto">list</code> shows these apart from the checklist; <code dir="auto">pause</code>, <code dir="auto">resume</code> and <code dir="auto">delete</code> act on a task this session scheduled, and only on those (the user’s tasks and other sessions’ schedules are refused). <code dir="auto">withdraw</code> with a <code dir="auto">note</code> closes a request to the user that is no longer needed: the session that asked can, and so can its project’s owner, whose <code dir="auto">list</code> also shows its sessions’ requests; the request goes to Done as “Withdrawn by …: note”. A subagent cannot pause, resume, delete or withdraw. <code dir="auto">comment</code> writes in the thread of a task between owners or of your own request; a task another owner sent you is closed with <code dir="auto">done</code>, <code dir="auto">outcome</code> (<code dir="auto">done</code> or <code dir="auto">cant_do</code>) and a <code dir="auto">note</code>. In an owner’s conversation, <code dir="auto">send</code> gives a task to another owner (<a href="/docs/web-ui/#tasks-between-owners">Tasks between owners</a>) and <code dir="auto">list</code> shows it under Sent</td></tr><tr><td><code dir="auto">verify</code></td><td>Run the project’s <a href="#verify">verification checks</a></td></tr><tr><td><code dir="auto">load_skill</code></td><td>Load a <a href="/docs/web-ui/#skills-and-reload">skill</a> by name. Skills are discovered per call, so one written mid-session is loadable. Most skills return their content; <code dir="auto">context: fork</code> runs an isolated subagent instead</td></tr><tr><td><code dir="auto">moa_docs</code></td><td>Read moa’s own documentation (this page included), embedded in the binary</td></tr></tbody></table>
+<p>Conditionally registered:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool</th><th>Condition</th></tr></thead><tbody><tr><td><code dir="auto">web_search</code></td><td><code dir="auto">brave_api_key</code> is configured</td></tr><tr><td><code dir="auto">ask_user</code></td><td>The web UI is active (not headless). In <code dir="auto">moa serve</code>, asynchronous by default: posts a durable question, returns its ID immediately and receives the answer later as a <code dir="auto">question_answer</code> event. Options, multiple choices and free text are supported. See <a href="#asynchronous-questions">Asynchronous questions</a> for context, continuation limits and human-only approvals</td></tr><tr><td><code dir="auto">run_with_secret</code></td><td>The web UI is active. Runs a command in a terminal and types the password the owner enters on a card at its password prompts. See <a href="#passwords-for-one-action">Passwords for one action</a></td></tr><tr><td><code dir="auto">browser_fill_secret</code></td><td>The web UI is active and an MCP server exposes <code dir="auto">browser_type</code> and <code dir="auto">browser_evaluate</code> (Playwright). Types what the owner enters on a card into fields of the open page. See <a href="#passwords-for-one-action">Passwords for one action</a> for its limits</td></tr></tbody></table>
+<p>In a <code dir="auto">moa serve</code> session the agent also gets <code dir="auto">send_file</code>, which publishes a file
+to the conversation’s <a href="/docs/web-ui/#files-sent-by-the-agent">Artifacts</a> as well
+as showing its download card in the chat. Custom
+<a href="#custom-script-tools">script tools</a> and <a href="/docs/configuration/#mcp-servers">MCP</a>
+tools are registered on top of all of this.</p>
+<p>In a codebase that has a <a href="/docs/owners/">project owner</a>, every session also gets
+<code dir="auto">book</code>, read-only, to read the owner’s book. The owner’s own conversation gets
+<code dir="auto">book</code> with write access, <code dir="auto">sessions</code> to list, read, message, start and answer
+the sessions of its codebase, and the built-in skills its role relies on
+through <code dir="auto">load_skill</code>.</p>
+<p>Serve also registers these role-specific tools (not part of the ordinary
+CLI tool set):</p>
+<ul>
+<li><strong><code dir="auto">notify</code></strong> — in owners and sessions in projects without an owner. Posts
+deliberate updates to <a href="/docs/web-ui/#for-you">For you › News</a>, with <code dir="auto">kind</code>
+(<code dir="auto">done</code>, <code dir="auto">deployed</code>, <code dir="auto">problem</code>, <code dir="auto">info</code>), <code dir="auto">title</code>, <code dir="auto">body</code> and an optional
+<code dir="auto">key</code> to update the same item. <code dir="auto">action: "list"</code> shows that session’s news
+and read state. Only <code dir="auto">problem</code> sends push. Sessions under an owner report
+to it instead.</li>
+<li><strong><code dir="auto">request_call</code></strong> — in the owner’s own conversation. Takes <code dir="auto">reason</code>,
+optional <code dir="auto">urgency</code> (<code dir="auto">normal</code> or <code dir="auto">urgent</code>) and a required <code dir="auto">written_fallback</code>
+question. It obeys the owner’s <a href="/docs/owners/#calls-from-an-owner">call level</a>,
+hours and pause. If no call happens, the fallback becomes a written
+question (acknowledgement now, answer later with async questions). A call
+contacts the user; it never authorizes an action. The fallback must keep
+<code dir="auto">requires_tap</code> for deployment, merge, release or permission-like approvals.</li>
+<li><strong><code dir="auto">read_session</code></strong> — in non-owner conversations, not inherited by
+subagents. Reads only same-project sessions the user explicitly selected
+with <a href="/docs/web-ui/#mentioning-owners-and-sessions">@session in this conversation</a>.
+Takes <code dir="auto">session_id</code>, optional <code dir="auto">limit</code> (default 20, max 60), <code dir="auto">message_id</code>
+(<code dir="auto">"last"</code> for the latest assistant message), <code dir="auto">offset</code>, and <code dir="auto">tools</code>.
+Read access does not grant permission to message or change the target.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="asynchronous-questions">Asynchronous questions</h2><a class="sl-anchor-link" href="#asynchronous-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Asynchronous questions”</span></a></div>
+<p>In <code dir="auto">moa serve</code>, <code dir="auto">ask_user</code> defaults to <code dir="auto">action: "post"</code>. Each question has
+<code dir="auto">question</code>, optional <code dir="auto">context</code> (what is happening, why the agent asks and what
+changes with each option), <code dir="auto">options</code>, and <code dir="auto">multiple</code>. Keep the question short
+and put its explanation in <code dir="auto">context</code>. One invocation may contain up to 32
+questions, but a session can have <strong>only one invocation open at a time</strong>.
+Each question is limited to 4 KiB of text, 2,000 bytes of context and up to
+32 predefined options of 1 KiB each.</p>
+<p>The result is a durable <code dir="auto">question_id</code>, not an answer. The later
+<code dir="auto">&#x3C;question_answer></code> event includes the original question, both timestamps and
+the responder. The agent gets a bounded current inventory on each request;
+<code dir="auto">action: "list"</code> reads the full open questions, and <code dir="auto">action: "withdraw"</code> with
+<code dir="auto">question_id</code> and <code dir="auto">reason</code> retires an obsolete one without granting approval.
+Open questions survive Stop, compaction, Start fresh and restarts; rewind
+invalidates questions whose origin left the active branch. <strong>Dismiss</strong> closes
+without answering or calling the model; Stop alone leaves the question open.</p>
+<p>While it waits, the agent is instructed to do <strong>only already-requested,
+answer-independent, local, completely reversible work</strong> that commits nothing
+important and starts no new spend, heavy load or data egress. If no work meets
+all five conditions in <a href="/docs/web-ui/#questions-from-the-agent">Questions from the agent</a>,
+it must end its turn and wait. This is model guidance, not a server-enforced
+dependency lock. Permission and secret requests remain synchronous.</p>
+<p>Set root-level <code dir="auto">requires_tap: true</code> for deploy, merge, release or
+permission-like confirmations. Only the human’s own tap or typed answer can
+resolve these: an owner agent, automation and voice relay are refused.
+Non-human answers to ordinary questions retain their attribution.</p>
+<p>Only owners’ asynchronous questions accept <code dir="auto">call_after_minutes</code> (5–240).
+An owner’s tap-only question gets the configured call delay by default
+(15 minutes), subject to its call level and allowed hours. Other sessions,
+blocking questions, permissions and task requests do not escalate. See
+<a href="/docs/owners/#calls-from-an-owner">Calls from an owner</a> for cancellation and
+missed-call behavior. <code dir="auto">tasks ask</code> is a separate request in For you › Requests,
+not an <code dir="auto">ask_user</code> question.</p>
+<p><a href="/docs/configuration/#features"><code dir="auto">ask_user_async: false</code></a> restores the blocking
+tool. Drain open questions and answers before disabling it; heed the rollback
+conditions in that configuration reference before using an older binary.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="task-lists-and-closing-notes">Task lists and closing notes</h2><a class="sl-anchor-link" href="#task-lists-and-closing-notes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Task lists and closing notes”</span></a></div>
+<p><code dir="auto">tasks list</code> defaults to open tasks plus tasks done in the last 24 hours, with
+finished tasks reduced to one line including a short closing-note summary.
+Use <code dir="auto">status: "open"</code>, <code dir="auto">"done"</code> or <code dir="auto">"all"</code> to change that window. Combine
+<code dir="auto">archived: true</code> with <code dir="auto">status: "done"</code> or <code dir="auto">"all"</code> to include archived tasks,
+and use <code dir="auto">limit</code> (default 50, maximum 200) to bound the result. <code dir="auto">search</code>
+matches titles, descriptions, subtasks and closing notes, ignoring accents
+and case, and also searches finished and archived tasks. <code dir="auto">tasks get</code> with an
+<code dir="auto">id</code> reads a task in full. These filters never widen which tasks the session
+is allowed to see.</p>
+<p><code dir="auto">tasks done</code> requires a short <code dir="auto">note</code> saying what is true now and how it was
+checked. <code dir="auto">tasks withdraw</code> closes an obsolete task request with a required
+reason, not an asynchronous question; it preserves the request in Done with
+that reason. See <a href="/docs/web-ui/#using-tasks-in-the-web-ui">Tasks</a> for who may
+withdraw a request and where its closing note appears.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="tool-selection-guidance">Tool selection guidance</h2><a class="sl-anchor-link" href="#tool-selection-guidance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tool selection guidance”</span></a></div>
+<ul>
+<li>Use <code dir="auto">grep</code>, <code dir="auto">find</code>, <code dir="auto">ls</code> for exploration</li>
+<li>Use <code dir="auto">read</code> before editing — <code dir="auto">edit</code> and <code dir="auto">multiedit</code> refuse a file that wasn’t read first</li>
+<li>Use <code dir="auto">edit</code> for surgical changes, <code dir="auto">multiedit</code> for several changes in one file</li>
+<li>Use <code dir="auto">apply_patch</code> for coordinated changes across multiple files</li>
+<li>Use <code dir="auto">write</code> for new files or complete rewrites</li>
+<li>Use <code dir="auto">bash</code> when you need actual shell behavior</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="self-documentation">Self-documentation</h2><a class="sl-anchor-link" href="#self-documentation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Self-documentation”</span></a></div>
+<p><code dir="auto">moa_docs</code> returns the pages of this documentation set from inside the binary.</p>
+<p>Installing moa gets you a single static binary, with no copy of the repository
+and nothing next to it on disk. Without this the agent could only answer
+questions about moa from whatever it happened to remember — which is how
+confident, wrong answers about flags and config files get produced. So a user
+who is working on their own project can ask moa to write them a
+<code dir="auto">.moa/verify.json</code>, or explain how to trigger a run from a webhook, and get an
+answer from the real documentation without cloning anything or opening a
+browser.</p>
+<p>Because the pages are embedded at build time, they always describe the exact
+version being run: updating the binary updates its documentation with it.</p>
+<p>The page names are listed in the tool description, which is the only cost this
+carries in the system prompt — page content is read on demand, never
+preloaded.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.kvqfd.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">moa_docs(page: "configuration")   # config.json fields and precedence</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">moa_docs(page: "automation")      # HTTP API for triggering runs</span></div></div><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">moa_docs(page: "recipes/linear")  # worked end-to-end integration</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="moa_docs(page: &#x22;configuration&#x22;)   # config.json fields and precedencemoa_docs(page: &#x22;automation&#x22;)      # HTTP API for triggering runsmoa_docs(page: &#x22;recipes/linear&#x22;)  # worked end-to-end integration"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="memory">Memory</h2><a class="sl-anchor-link" href="#memory"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Memory”</span></a></div>
+<p><code dir="auto">memory</code> stores single-fact notes that survive across sessions. Each fact
+declares its scope: <code dir="auto">global</code> facts are visible in every project, <code dir="auto">project</code>
+facts are scoped to the current <strong>repository</strong> —
+every git worktree of one repo reads and writes the same project facts, and
+removing a worktree no longer strands what was learned in it. Files written
+before 0.26 carry the older four-value <code dir="auto">type</code> (<code dir="auto">user</code>/<code dir="auto">feedback</code> → global,
+<code dir="auto">project</code>/<code dir="auto">reference</code> → project); they are still read, and a rewrite records
+<code dir="auto">scope</code> while keeping a compatible <code dir="auto">type</code>.</p>
+<p>Only an <strong>index</strong> — one line per fact — is injected into the prompt; full bodies
+are read on demand. The index has a byte budget, and each scope gets a reserved
+share of it with the leftover rolling over in both directions. Without that
+reservation the more numerous project facts crowd out the global ones entirely,
+which is the wrong trade: a small cross-project fact should not disappear only
+because one repository has many project facts.</p>
+<p>Memory is a last resort for a small, non-secret fact that is costly to
+reconstruct and has no discoverable canonical source. A short pointer to an
+external canonical source can be appropriate; copying that source into memory
+is not. Memory is not a task tracker, scratchpad, instruction file, workflow
+library, or secret store. Every write must declare either
+<code dir="auto">invalidate_when</code>, a single-line natural-language condition under which the
+fact stops being true, or <code dir="auto">durable: true</code> for a genuinely permanent fact. The
+condition must be independently checkable now against a concrete source, not a
+judgment about relevance: for example, “when issue #84 is closed”, “when <code dir="auto">git log</code> shows branch X is merged”, or “when port 3306 on that host responds
+again”. “When it is no longer relevant” is not a valid condition. Use
+<code dir="auto">durable: true</code> only for an otherwise eligible fact with no identifiable
+invalidating event. Lifecycle is required, but it does not make rules,
+preferences, procedures, task state, secrets, or copied project knowledge
+eligible. If an identifiable event could make a fact false, use
+<code dir="auto">invalidate_when</code> instead of <code dir="auto">durable</code>.
+When reading a fact with an invalidation condition, delete it if you can verify
+that the condition has occurred.</p>
+<p>The write parameters are <code dir="auto">name</code>, <code dir="auto">description</code>, <code dir="auto">scope</code>, <code dir="auto">content</code>, and exactly
+one of <code dir="auto">invalidate_when</code> or <code dir="auto">durable</code>. The description is a one-line hook of at
+most 180 bytes — it is paid for on every turn, so the detail belongs in
+<code dir="auto">content</code>. <code dir="auto">invalidate_when</code> is stored with the
+fact and is shown by <code dir="auto">memory</code> <code dir="auto">read</code>; it is intentionally omitted from the
+always-in-context <code dir="auto">list</code> index. A successful write reports how much of the
+index budget is in use, and how many facts overflow it and therefore never
+reach the prompt.</p>
+<p><code dir="auto">memory</code> <code dir="auto">search</code> finds facts by text across names, descriptions and bodies in
+both scopes, returning ids and a short snippet around each match rather than
+whole bodies. It takes <code dir="auto">query</code>, an optional <code dir="auto">regex</code> flag (Go/RE2), <code dir="auto">limit</code>
+(default 10, max 25) and <code dir="auto">offset</code>.</p>
+<p>Other memory rules:</p>
+<ul>
+<li><strong>Anything with a discoverable canonical source does not belong here.</strong> Read
+or reference AGENTS.md, skills, code, tests, configuration, documentation,
+scripts, tool definitions, issues, or other versioned artifacts instead of
+restating them.</li>
+<li>Standing rules, preferences, conventions and prohibitions belong in
+<code dir="auto">AGENTS.md</code>. Reusable workflows belong in skills; executable procedures
+belong in scripts or registered tools.</li>
+<li>Credentials, tokens, keys, private signed URLs and other secrets belong in
+protected configuration, environment variables or a secret manager, never
+in memory.</li>
+<li>Prefer updating an existing fact over adding a near-duplicate, and delete
+facts that have become wrong, expired, or gained a canonical source.</li>
+<li>Current task state, progress notes and handoffs are not memories. Use the task
+tracker, or the session checkpoint only for active, non-reconstructible
+pre-compaction state.</li>
+</ul>
+<p>Project facts written before 0.25 lived under <code dir="auto">~/.config/moa/projects/&#x3C;hash>/</code>,
+keyed by the path of the working directory. moa copies them into the
+repository-keyed store the first time it opens each project, and leaves the old
+files alone so an older binary still finds them. A store whose directory no
+longer exists cannot be matched to a repository — git cannot say which repo a
+deleted worktree belonged to — so it is listed once in
+<code dir="auto">~/.config/moa/codebases/orphaned-memory.json</code> with its path and fact count
+instead of being guessed at. Starting a session in that directory again, if it
+comes back, migrates it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="bash-persistent-state--background-jobs">Bash: persistent state &#x26; background jobs</h2><a class="sl-anchor-link" href="#bash-persistent-state--background-jobs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Bash: persistent state &#x26; background jobs”</span></a></div>
+<p><code dir="auto">bash</code> persists working directory and exported environment between calls within
+a session: a <code dir="auto">cd</code> or <code dir="auto">export</code> in one call is visible in the next (an EXIT trap
+captures <code dir="auto">pwd</code> and <code dir="auto">env -0</code> after each command). A few variables are never
+persisted (<code dir="auto">PWD</code>, <code dir="auto">OLDPWD</code>, <code dir="auto">SHLVL</code>, <code dir="auto">_</code>, <code dir="auto">BASH_ENV</code>, <code dir="auto">ENV</code>, and exported bash
+functions) because a real interactive shell regenerates them. Subagents get an
+isolated copy seeded from their parent (subshell semantics: a child’s <code dir="auto">cd</code>/env
+changes never propagate back).</p>
+<p>Set <code dir="auto">async: true</code> to launch long-running work in the background and get a job
+ID: block on <code dir="auto">bash_wait</code> when you need the result, peek with <code dir="auto">bash_status</code>, or
+stop it with <code dir="auto">bash_cancel</code>. Background jobs do <strong>not</strong> persist <code dir="auto">cwd</code>/env
+changes. A synchronous call can’t be promoted after launch — cancel and
+relaunch with <code dir="auto">async: true</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="sandbox">Sandbox</h2><a class="sl-anchor-link" href="#sandbox"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Sandbox”</span></a></div>
+<p>Path-based tools are sandboxed to the workspace directory by default. Escape attempts via <code dir="auto">..</code> or symlinks are blocked.</p>
+<p>Override with:</p>
+<ul>
+<li><code dir="auto">-yolo</code> flag</li>
+<li><code dir="auto">path_scope: "unrestricted"</code> in config</li>
+<li><code dir="auto">allowed_paths</code> for specific extra directories</li>
+<li><code dir="auto">/path add &#x3C;dir></code> at runtime in the web UI</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="dangerous-command-confirmation">Dangerous-command confirmation</h3><a class="sl-anchor-link" href="#dangerous-command-confirmation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Dangerous-command confirmation”</span></a></div>
+<p>As a heuristic mitigation against prompt injection, <code dir="auto">bash</code> commands that
+download and immediately execute remote code (the <code dir="auto">curl … | sh</code> shape, and its
+<code dir="auto">bash &#x3C;(curl …)</code> / <code dir="auto">sh -c "$(curl …)"</code> variants) always require explicit user
+confirmation, even in permissive modes. This is not a sandbox — it only forces
+a prompt — but it stops smuggled remote code from running unattended.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="subagents">Subagents</h2><a class="sl-anchor-link" href="#subagents"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Subagents”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">subagent(task: "...", model?: "...", thinking?: "...", tools?: [...], async?: bool)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="subagent(task: &#x22;...&#x22;, model?: &#x22;...&#x22;, thinking?: &#x22;...&#x22;, tools?: [...], async?: bool)"><div></div></button></div></figure></div>
+<p>Async flow: call with <code dir="auto">async: true</code> → get a job ID → block on <code dir="auto">subagent_wait</code> (preferred) or poll with <code dir="auto">subagent_status</code> → optionally <code dir="auto">subagent_cancel</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="live-sub-conversations">Live sub-conversations</h3><a class="sl-anchor-link" href="#live-sub-conversations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Live sub-conversations”</span></a></div>
+<p>A subagent is a full agent with its own streaming conversation, not just a
+black box that returns text. While one runs, its activity (thinking, tool
+calls, output) streams to the UI as it happens:</p>
+<ul>
+<li><strong>Web:</strong> an <em>agent tray</em> appears above the input bar showing how many agents
+are working. Drag it up (or tap) to expand the list, then tap an agent to
+open its sub-conversation — rendered exactly like the main chat, updating
+live. A back arrow (or <code dir="auto">Ctrl+G</code>) returns to the parent conversation. Async
+agents can be cancelled from the tray. The tray only lists <em>live</em> agents;
+finished ones drop off. At completion the parent timeline receives exactly one
+terminal outcome card keyed to the job: a completed child has <strong>Result</strong> (an
+explicitly bounded excerpt is labelled as such), a failed child has <strong>Error</strong>,
+and a cancelled child has no result. <strong>Conversation</strong> always opens the full
+child transcript. This card is independent of whether the parent model got
+the text through the normal async notification or through <code dir="auto">subagent_wait</code>.
+The parent agent still receives the subagent’s final text as the tool result,
+so its own context is unchanged — the streaming view is purely for the user.
+When a child fails and its transcript can be reopened, its failure message
+preserves the underlying error and any partial output, and tells the parent it
+can continue the saved job with <code dir="auto">resume: "&#x3C;job-id>"</code> rather than starting over.</li>
+</ul>
+<p>A resumed subagent keeps the model and thinking level it already ran under, so
+continuing a <code dir="auto">sol</code> or <code dir="auto">fable</code> child does not silently switch it to the parent’s
+current model. Passing <code dir="auto">model</code> or <code dir="auto">thinking</code> explicitly always wins, both on a
+fresh subagent and on a resume. Transcripts saved before those fields were
+recorded — or pointing at a model that no longer exists — fall back to the
+parent’s model/thinking instead of failing the resume.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="guardrails">Guardrails</h3><a class="sl-anchor-link" href="#guardrails"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Guardrails”</span></a></div>
+<p>Child agents run with their own, independent limits (they do <strong>not</strong> inherit
+the parent’s numbers, and have no <code dir="auto">$</code> cap of their own: what they spend counts
+against the budget of the run that launched them, see
+<a href="#cost--persistence">Cost &#x26; persistence</a>):</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Limit</th><th>Default</th><th>Config key (<code dir="auto">config.json</code>)</th></tr></thead><tbody><tr><td>Max turns</td><td>100</td><td><code dir="auto">subagent_max_turns</code></td></tr><tr><td>Max run duration</td><td>10m</td><td><code dir="auto">subagent_max_run_duration</code> (Go duration, e.g. <code dir="auto">"15m"</code>)</td></tr><tr><td>Max concurrent async jobs</td><td>5</td><td><code dir="auto">subagent_max_concurrent_async</code></td></tr></tbody></table>
+<p>Context compaction is enabled for children, with the same threshold as the main
+session, so a long-running child won’t fail by exhausting its turn budget.
+Tool-result trimming is not: a child goes straight to compaction. What
+a child never gets is the pre-compaction step (<code dir="auto">compact_strategy</code>): it has
+neither <code dir="auto">memory</code> nor the ephemeral checkpoint to write to, so a warning could
+only produce stray files, and its findings already travel back in its report.</p>
+<p>Children cannot spawn their own subagents, use <code dir="auto">memory</code>, call <code dir="auto">ask_user</code>, use
+<code dir="auto">checkpoint</code>, search <code dir="auto">history</code>, or direct other sessions with <code dir="auto">sessions</code>; a child of the project
+owner reads the <code dir="auto">book</code> but cannot write it. A child started by a forked skill
+has that same denylist.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="cost--persistence">Cost &#x26; persistence</h3><a class="sl-anchor-link" href="#cost--persistence"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Cost &#x26; persistence”</span></a></div>
+<p><code dir="auto">subagent_status</code> reports a running/finished job’s token usage and cost
+(computed with the <em>child</em> model’s pricing, which may differ from the parent).
+In <code dir="auto">moa serve</code> it also answers for a job that has already left memory, reading
+its outcome from the saved transcript; a transcript left unfinished by a
+restart is reported as interrupted and can be continued with <code dir="auto">resume</code>.
+The web UI shows each agent’s cost separately from the session total.</p>
+<p><strong>Budget.</strong> A run limited by <code dir="auto">max_budget</code> (or by a goal’s remaining budget)
+shares that limit with every subagent it launches or resumes, and with theirs:
+the run stops once what the whole family has spent exceeds it, even when the
+child runs in the background. A child on a model without known pricing adds
+nothing to the total but still stops when the limit is exhausted. The cost is
+charged when each response arrives, before its tools run, so a child started by
+that response already sees it. The session total is saved with the session, so
+closing and reopening a conversation keeps it instead of starting again at $0.</p>
+<p>Finished subagent transcripts are persisted to a side directory next to the
+parent session (<code dir="auto">&#x3C;session-id>.subagents/&#x3C;job-id>.json</code>), so they survive
+restarts and can be reopened. They are removed when the parent session is
+deleted.</p>
+<p>For Anthropic subagents, <code dir="auto">moa serve</code> also keeps a prompt-cache audit per job in
+<code dir="auto">&#x3C;session-id>.subagents/&#x3C;job-id>.cache.json</code>, removed together with the
+session. It holds only SHA-256 digests of the final request (whole body,
+tools, system, options, a rolling hash per block) and the position and TTL of
+each cache marker — never prompt text, signatures, images or credentials. It
+records the first and the latest request plus <code dir="auto">count</code>: the number of final
+request bodies built for that job. The file is written when the first request
+is built and again when the job ends, so if moa crashes mid-job only the first
+request (<code dir="auto">count</code> 1, no <code dir="auto">last</code>) is kept; <code dir="auto">last</code> is also absent if it could not be
+computed. Each resume is a new job with its own file,
+so counts are per job, not summed across resumes. An HTTP retry resends the
+same body and counts once; a fast-mode fallback rebuilds the body and counts
+again. A resumed job’s <code dir="auto">resumed_from</code> names the job it continued: compare the
+original job’s <code dir="auto">last</code> with the resumed job’s <code dir="auto">first</code> to see where the prefix
+diverged. Treat this file as private: hashes can confirm guessed content; do not share it publicly.
+The terminal UI does not persist subagents and keeps no audit.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="history">History</h2><a class="sl-anchor-link" href="#history"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “History”</span></a></div>
+<p><code dir="auto">history</code> lets the agent check what was actually said instead of trusting a
+summary. It searches the original messages of the current session, including
+those a compaction has summarized, a <a href="/docs/web-ui/#prompt-cache-expiry-and-start-fresh">Start fresh</a>
+has cut off or a trim has elided, and only on the branch you are on.</p>
+<ul>
+<li><code dir="auto">search</code> finds the messages that contain every word of <code dir="auto">query</code>
+(case- and accent-insensitive; a phrase in double quotes), oldest first, each
+with its ID, author and a snippet. <code dir="auto">role</code> narrows it to <code dir="auto">user</code>, <code dir="auto">assistant</code>,
+<code dir="auto">tool</code> or <code dir="auto">ask_user</code>; that last one finds your answers to the agent’s
+questions, with who gave each one. Up to 50 results per call, and <code dir="auto">after</code>
+continues a long list.</li>
+<li><code dir="auto">read</code> returns one message by ID, in pages for a long one.</li>
+<li><code dir="auto">around</code> shows the messages just before and after one (up to 20 each way).</li>
+</ul>
+<p>It never changes the conversation, the compaction or what the model is sent.
+Every result is capped at 16 KiB. Main sessions, owners and the headless CLI
+have it; subagents do not. In the web UI its card shows what was found in
+readable form.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="mcp-tool-search">MCP tool search</h2><a class="sl-anchor-link" href="#mcp-tool-search"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “MCP tool search”</span></a></div>
+<p>On supported Anthropic models and the ChatGPT plan, MCP tool definitions load into the model’s
+context on demand. The agent first calls <code dir="auto">tool_search</code> with keywords, a server
+name or an exact tool name; <code dir="auto">select:&#x3C;name>,&#x3C;name></code> loads exactly the named
+tools. A search loads up to eight tools. They remain loaded for the rest of
+the conversation’s current context; after compaction the agent searches again
+as needed. Calling an unloaded tool returns instructions to load it first.
+Other providers receive all tool definitions as before. This does not change
+tool permissions or when the MCP server itself starts.</p>
+<p>Older Anthropic models that do not support deferred tools, and endpoints that
+reject the feature, also receive the full definitions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="repeated-tool-calls">Repeated tool calls</h2><a class="sl-anchor-link" href="#repeated-tool-calls"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Repeated tool calls”</span></a></div>
+<p>A run that repeats an identical batch of tool calls <strong>and results</strong> gets a
+warning after the third repetition and stops after the sixth, so a stuck model
+cannot burn tokens indefinitely. Both successful and failing results count;
+a changed call or result starts a new streak. The status tools
+(<code dir="auto">bash_status</code>, <code dir="auto">bash_wait</code>, <code dir="auto">subagent_status</code>, <code dir="auto">subagent_wait</code>) are exempt,
+since waiting on background work is normal; turns made only of these tools
+neither count nor reset the streak. A batch that <strong>you</strong> fully refused (denied
+permissions or declined password cards) does not count and gets no warning.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="custom-script-tools">Custom script tools</h2><a class="sl-anchor-link" href="#custom-script-tools"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Custom script tools”</span></a></div>
+<p>Define tools as JSON files in <code dir="auto">.moa/tools/</code>:</p>
+<div class="expressive-code"><figure class="frame has-title not-content"><figcaption class="header"><span class="title">.moa/tools/deploy.json</span></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">name</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"deploy"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">description</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"Deploy to staging"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"bash scripts/deploy.sh staging"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;name&#x22;: &#x22;deploy&#x22;,  &#x22;description&#x22;: &#x22;Deploy to staging&#x22;,  &#x22;command&#x22;: &#x22;bash scripts/deploy.sh staging&#x22;}"><div></div></button></div></figure></div>
+<p>Each file defines one tool that runs a shell command. The tool is registered
+automatically when Moa starts in that project — but only for directories the
+user has explicitly <em>trusted</em> (like <code dir="auto">.mcp.json</code> and repo-local config), so an
+untrusted repo can’t register shell-executing tools that auto-run at the first
+prompt.</p>
+<p>Optional fields and parameters:</p>
+<ul>
+<li><code dir="auto">timeout</code> — max seconds the command may run before it’s killed (default <code dir="auto">60</code>).</li>
+<li><code dir="auto">args</code> — a runtime tool parameter (string). When supplied, it’s passed
+positionally to the command, which can reference it as <code dir="auto">"$1"</code>, <code dir="auto">"$@"</code>, etc.
+Passing it positionally (not interpolated into the command) avoids shell
+injection.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="verify">Verify</h2><a class="sl-anchor-link" href="#verify"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Verify”</span></a></div>
+<p>Define project checks in <code dir="auto">.moa/verify.json</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">checks</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">name</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"build"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"make build"</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">name</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"test"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"make test"</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">name</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"lint"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"make lint"</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;checks&#x22;: [    { &#x22;name&#x22;: &#x22;build&#x22;, &#x22;command&#x22;: &#x22;make build&#x22; },    { &#x22;name&#x22;: &#x22;test&#x22;, &#x22;command&#x22;: &#x22;make test&#x22; },    { &#x22;name&#x22;: &#x22;lint&#x22;, &#x22;command&#x22;: &#x22;make lint&#x22; }  ]}"><div></div></button></div></figure></div>
+<p>Run with <code dir="auto">/verify</code>, or automatically after changes if <code dir="auto">auto_verify</code> is enabled in config.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="verifying-another-repository-or-worktree">Verifying another repository or worktree</h3><a class="sl-anchor-link" href="#verifying-another-repository-or-worktree"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Verifying another repository or worktree”</span></a></div>
+<p>Checks run in the session’s working directory by default. When a session’s work
+spans several checkouts — the conversation starts in one repository and the code
+being changed lives in another worktree — point verify at the other directory
+instead of editing <code dir="auto">.moa/verify.json</code> to reach across:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#cdd6f4;--1:#4c4f69">/verify ../other-worktree</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="/verify ../other-worktree"><div></div></button></div></figure></div>
+<p>The agent can do the same through the tool’s <code dir="auto">cwd</code> parameter. Relative paths
+resolve against the session directory, and the target’s own <code dir="auto">.moa/verify.json</code>
+is the one that runs.</p>
+<p>The directory must be one the session is allowed to touch: running a
+<code dir="auto">.moa/verify.json</code> means running the shell commands inside it, so the sandbox
+applies here as it does everywhere else. If it is refused, allow it with
+<code dir="auto">/path add &#x3C;dir></code>. Sessions running unrestricted (YOLO) can target any
+directory.</p>
+<p>The <code dir="auto">verify</code> tool is available even when the session’s own directory has no
+<code dir="auto">.moa/verify.json</code> — otherwise it would be missing from exactly the multi-repo
+sessions that need it. Called with nothing to run, it says so.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="passwords-for-one-action">Passwords for one action</h2><a class="sl-anchor-link" href="#passwords-for-one-action"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Passwords for one action”</span></a></div>
+<p><code dir="auto">run_with_secret</code> and <code dir="auto">browser_fill_secret</code> let the agent use a password the
+owner types on a card, for one action the card shows. Every request shows a
+card, whatever the permission mode. Only someone using the web UI or the paired
+app can answer it: an owner session cannot. A card waits until it is answered,
+and Stop cancels it.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="commands-run_with_secret">Commands (<code dir="auto">run_with_secret</code>)</h3><a class="sl-anchor-link" href="#commands-run_with_secret"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Commands (run_with_secret)”</span></a></div>
+<ul>
+<li>The card shows the exact command, its working directory and, for <code dir="auto">ssh</code>, the
+host. That command runs in a terminal (a PTY), so programs that read the
+password from the terminal (<code dir="auto">sudo</code>, <code dir="auto">ssh</code>, <code dir="auto">security unlock-keychain</code>) work.
+For a remote command use <code dir="auto">ssh -tt host …</code> so the remote program gets a
+terminal too.</li>
+<li>The value is typed at every password prompt of that one run, with no limit.
+The run stops without resending it when a prompt comes back after a
+recognisable authentication failure (<code dir="auto">Sorry, try again</code>, <code dir="auto">incorrect</code>,
+<code dir="auto">denied</code>…). It is never typed after Stop or after the command has ended.
+Nothing is kept for the next command.</li>
+<li>The command runs with moa’s own environment, not with variables exported by
+earlier <code dir="auto">bash</code> calls.</li>
+<li>Values with line breaks or other control characters are refused. A terminal
+line holds at most 4,095 bytes, so a longer value reaches the program cut
+short.</li>
+<li>The value does not go to the chat, the transcript, the model or any event.
+Where the command’s output contains it (for example an echo), it shows as
+<code dir="auto">[secret]</code>.</li>
+<li><strong>Limit:</strong> the command receives the password and can do anything with it,
+such as save it or send it elsewhere. Redaction only catches the exact value
+in the output, not a transformed copy. Read the command on the card before
+allowing it.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="web-pages-browser_fill_secret">Web pages (<code dir="auto">browser_fill_secret</code>)</h3><a class="sl-anchor-link" href="#web-pages-browser_fill_secret"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Web pages (browser_fill_secret)”</span></a></div>
+<p>The page’s origin and the fields’ real labels shown on the card come from the
+browser. The fill response is redacted. This tool does <strong>not</strong> keep the password
+out of every place, and these limits are known and accepted:</p>
+<ul>
+<li><strong>Which server receives it.</strong> The tool uses the first MCP server that offers
+<code dir="auto">browser_type</code> and <code dir="auto">browser_evaluate</code>. Any such server can therefore receive
+the password and report any origin, including one added for a single
+Automation API run. Its answers are what the card shows.</li>
+<li><strong>Frames.</strong> The origin is checked again just before typing, but against the
+top-level page, not the frame the field is in, and only once before the
+first field. A field inside an iframe that navigated to another site after
+the card appeared would still be filled, and so would a page that navigates
+between that check and the typing, or between two fields.</li>
+<li><strong>Files on disk.</strong> Playwright can write a snapshot file for the fill itself
+(for example under its <code dir="auto">--output-dir</code>), and that file contains the field’s
+value. moa does not delete or redact it. Images returned by the server are
+stored before the redaction runs, and audio or other content converted to
+text can reach the chat and the model in an encoded form.</li>
+<li><strong>Escaping.</strong> A password that mixes characters Playwright escapes in its own
+way (for example a backspace together with an apostrophe) can appear escaped
+in the fill response, where the redaction does not recognise it.</li>
+<li><strong>Later snapshots.</strong> Any later look at the page with the field still filled
+(<code dir="auto">browser_snapshot</code>, <code dir="auto">browser_evaluate</code>, a screenshot) can show the value in
+the chat and send it to the model.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="saving-on-the-iphone">Saving on the iPhone</h3><a class="sl-anchor-link" href="#saving-on-the-iphone"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Saving on the iPhone”</span></a></div>
+<p>In the iOS app the card offers <strong>Save on this iPhone</strong> for fields the agent
+gave an <code dir="auto">alias</code>. The value is kept in this
+iPhone’s Keychain behind Face ID, only for the paired server, and is not synced.
+The next time the same exact action is requested, <strong>Allow with Face ID</strong> uses it
+in one tap. If the action is different, the card says so and the saved value has
+to be filled with Face ID before allowing. For a command, the same action means
+the same command, directory and host. For a page, it means the same origin,
+the same fields in the same order (label, type and kind), and the same submit. Settings › Saved passwords lists
+the saved values and forgets them. Unpairing forgets them all; if the Keychain cannot delete them, the app says
+so and asks to unpair again. Each use sends
+the value to the server, just like typing it.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n"> <a href="https://github.com/e-aleixandre/moa/edit/main/docs/tools.md" class="sl-flex print:hidden astro-eez2twj6"><svg aria-hidden="true" class="astro-eez2twj6 astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a>  </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/docs/configuration/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Configuration</span> </span> </a> <a href="/docs/automation/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Automation API</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>

@@ -1,0 +1,856 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Configuration | Moa docs</title><link rel="canonical" href="https://letmoa.run/docs/configuration/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.png" type="image/png"/><meta name="generator" content="Astro v5.18.2"/><meta name="generator" content="Starlight v0.37.7"/><meta property="og:title" content="Configuration"/><meta property="og:type" content="article"/><meta property="og:url" content="https://letmoa.run/docs/configuration/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Global and per-project config: permissions, sandboxing, limits, models, and MCP servers."/><meta property="og:site_name" content="Moa docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Global and per-project config: permissions, sandboxing, limits, models, and MCP servers."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/_astro/index.CPcfFYXZ.css"><script type="module" src="/_astro/page.B1D-nYk3.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a>  <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="header astro-5xz5msqb"> <div class="title-wrapper sl-flex astro-5xz5msqb"> <a href="/" class="home astro-5xz5msqb"> <span class="state-dot astro-5xz5msqb"></span> <span class="brand astro-5xz5msqb">Moa</span> <span class="crumb astro-5xz5msqb">docs</span> </a> </div> <div class="sl-flex print:hidden astro-5xz5msqb"> <site-search class="astro-5xz5msqb astro-v37mnknz" data-translations="{&#34;placeholder&#34;:&#34;Search&#34;}"> <button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-v37mnknz"> <svg aria-hidden="true" class="astro-v37mnknz astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg> <span class="sl-hidden md:sl-block astro-v37mnknz" aria-hidden="true">Search</span> <kbd class="sl-hidden md:sl-flex astro-v37mnknz" style="display: none;"> <kbd class="astro-v37mnknz">Ctrl</kbd><kbd class="astro-v37mnknz">K</kbd> </kbd> </button> <dialog style="padding:0" aria-label="Search" class="astro-v37mnknz"> <div class="dialog-frame sl-flex astro-v37mnknz">  <button data-close-modal class="sl-flex md:sl-hidden astro-v37mnknz"> Cancel </button> <div class="search-container astro-v37mnknz"> <div id="starlight__search" class="astro-v37mnknz"></div> </div> </div> </dialog> </site-search>  <script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script> <script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CJiOmi4V.js"></script>   </div> <div class="sl-hidden md:sl-flex print:hidden right-group astro-5xz5msqb"> <a class="back astro-5xz5msqb" href="/">letmoa.run</a> <div class="sl-flex social-icons astro-5xz5msqb"> <a href="https://github.com/e-aleixandre/moa" rel="me" class="sl-flex astro-wy4te6ga"><span class="sr-only astro-wy4te6ga">GitHub</span><svg aria-hidden="true" class="astro-wy4te6ga astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a> </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">Select theme</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">Dark</option><option value="light" class="astro-4yphtoen">Light</option><option value="auto" selected class="astro-4yphtoen">Auto</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script> <script type="module">const r="starlight-theme",o=e=>e==="auto"||e==="dark"||e==="light"?e:"auto",c=()=>o(typeof localStorage<"u"&&localStorage.getItem(r));function n(e){typeof localStorage<"u"&&localStorage.setItem(r,e==="light"||e==="dark"?e:"")}const l=()=>matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";function t(e){StarlightThemeProvider.updatePickers(e),document.documentElement.dataset.theme=e==="auto"?l():e,n(e)}matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{c()==="auto"&&t("auto")});class s extends HTMLElement{constructor(){super(),t(c()),this.querySelector("select")?.addEventListener("change",a=>{a.currentTarget instanceof HTMLSelectElement&&t(o(a.currentTarget.value))})}}customElements.define("starlight-theme-select",s);</script> <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>   <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="1xqad2x" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/" class="large astro-3ii7xxms"> <span class="astro-3ii7xxms">Documentation</span>  </a> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Start here</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/overview/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Overview</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/quickstart/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quickstart</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Using Moa</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/web-ui/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web UI</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/owners/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Owners</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/mobile/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Native app</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/cli/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">CLI reference</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Reference</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/configuration/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Configuration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/tools/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Tools</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/automation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation API</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/recipes/linear/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Recipe: Linear</span>  </a> </li> </ul>  </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Under the hood</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/docs/architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/docs/releases/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Releases</span>  </a> </li> </ul>  </details> </li> </ul>   <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist>  <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt"> <a href="https://github.com/e-aleixandre/moa" rel="me" class="sl-flex astro-wy4te6ga"><span class="sr-only astro-wy4te6ga">GitHub</span><svg aria-hidden="true" class="astro-wy4te6ga astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a> </div> <starlight-theme-select>  <label style="--sl-select-width: 6.25em" class="astro-4yphtoen"> <span class="sr-only astro-4yphtoen">Select theme</span> <svg aria-hidden="true" class="icon label-icon astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg> <select autocomplete="off" class="astro-4yphtoen"> <option value="dark" class="astro-4yphtoen">Dark</option><option value="light" class="astro-4yphtoen">Light</option><option value="auto" selected class="astro-4yphtoen">Auto</option> </select> <svg aria-hidden="true" class="icon caret astro-4yphtoen astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg> </label>  </starlight-theme-select>  <script>
+	StarlightThemeProvider.updatePickers();
+</script>   </div>  </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script><div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#example" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Example</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#config-fields" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Config fields</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#permissions" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Permissions</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#voice-calls" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Voice calls</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#paths--sandbox" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Paths &amp; sandbox</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#limits" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Limits</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#features" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Features</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#subagents" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Subagents</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#models" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Models</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#mcp-servers" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">MCP servers</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#acp-agents" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">ACP agents</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#project-directory-moa" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Project directory: .moa/</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#declarative-hooks-moahooksjson" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Declarative hooks (.moa/hooks.json)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#your-project-state" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Your project state</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#settings-for-one-project-without-touching-the-repository" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Settings for one project, without touching the repository</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#environment-variables" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Environment variables</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#running-two-instances" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Running two instances</span> </a> <ul class="isMobile astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#two-people-on-one-machine" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Two people on one machine</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#agentsmd" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">AGENTS.md</span> </a>  </li> </ul> </div></details></nav></mobile-starlight-toc></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-g2bywc46" style="--depth: 0;"> <li class="astro-g2bywc46" style="--depth: 0;"> <a href="#_top" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#example" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Example</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#config-fields" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Config fields</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#permissions" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Permissions</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#voice-calls" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Voice calls</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#paths--sandbox" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Paths &amp; sandbox</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#limits" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Limits</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#features" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Features</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#subagents" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Subagents</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#models" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Models</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#mcp-servers" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">MCP servers</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 1;"> <a href="#acp-agents" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">ACP agents</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#project-directory-moa" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Project directory: .moa/</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#declarative-hooks-moahooksjson" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Declarative hooks (.moa/hooks.json)</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#your-project-state" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Your project state</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#settings-for-one-project-without-touching-the-repository" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Settings for one project, without touching the repository</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#environment-variables" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Environment variables</span> </a>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#running-two-instances" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">Running two instances</span> </a> <ul class="astro-g2bywc46" style="--depth: 1;"> <li class="astro-g2bywc46" style="--depth: 1;"> <a href="#two-people-on-one-machine" class="astro-g2bywc46" style="--depth: 1;"> <span class="astro-g2bywc46" style="--depth: 1;">Two people on one machine</span> </a>  </li> </ul>  </li><li class="astro-g2bywc46" style="--depth: 0;"> <a href="#agentsmd" class="astro-g2bywc46" style="--depth: 0;"> <span class="astro-g2bywc46" style="--depth: 0;">AGENTS.md</span> </a>  </li> </ul> </nav></starlight-toc></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <h1 id="_top" class="astro-j6tvhyss">Configuration</h1>  </div> </div>  <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <!-- Generated by scripts/sync-docs.mjs from e-aleixandre/moa docs/configuration.md. Do not edit here. -->
+<p>Moa loads config from two levels, merged together:</p>
+<ol>
+<li><strong>Global</strong>: <code dir="auto">~/.config/moa/config.json</code></li>
+<li><strong>Project</strong>: <code dir="auto">&#x3C;cwd>/.moa/config.json</code></li>
+</ol>
+<p>CLI flags override both at runtime. Project config extends global config; some fields are global-only (noted below).</p>
+<p>Both files describe <em>what you configured</em>. What moa decides on its own while
+you work — the approvals you granted with “always allow”, the MCP servers you
+switched off for a project — is kept separately, in
+<a href="#your-project-state">your project state</a>, and never written into the project.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="example">Example</h2><a class="sl-anchor-link" href="#example"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Example”</span></a></div>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.kvqfd.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">permissions</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">mode</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"ask"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">allow</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span><span style="--0:#A6E3A1;--1:#2C6E1E">"Bash(git:*)"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"read"</span><span style="--0:#9399B2;--1:#5D5F6E">],</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">deny</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span><span style="--0:#A6E3A1;--1:#2C6E1E">"Bash(curl:*)"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"Read(**/.env)"</span><span style="--0:#9399B2;--1:#5D5F6E">],</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">model</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"haiku"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">rules</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span><span style="--0:#A6E3A1;--1:#2C6E1E">"Deny writes outside repository"</span><span style="--0:#9399B2;--1:#5D5F6E">]</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">pinned_models</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span><span style="--0:#A6E3A1;--1:#2C6E1E">"claude-sonnet-5"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"gpt-5.3-codex"</span><span style="--0:#9399B2;--1:#5D5F6E">],</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">max_budget</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#FAB387;--1:#A54107">2.00</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">max_turns</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#FAB387;--1:#A54107">100</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">brave_api_key</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"..."</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">mcp_servers</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">docs</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"uvx"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">args</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span><span style="--0:#A6E3A1;--1:#2C6E1E">"my-mcp-server"</span><span style="--0:#9399B2;--1:#5D5F6E">],</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">env</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">API_KEY</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"..."</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;permissions&#x22;: {    &#x22;mode&#x22;: &#x22;ask&#x22;,    &#x22;allow&#x22;: [&#x22;Bash(git:*)&#x22;, &#x22;read&#x22;],    &#x22;deny&#x22;: [&#x22;Bash(curl:*)&#x22;, &#x22;Read(**/.env)&#x22;],    &#x22;model&#x22;: &#x22;haiku&#x22;,    &#x22;rules&#x22;: [&#x22;Deny writes outside repository&#x22;]  },  &#x22;pinned_models&#x22;: [&#x22;claude-sonnet-5&#x22;, &#x22;gpt-5.3-codex&#x22;],  &#x22;max_budget&#x22;: 2.00,  &#x22;max_turns&#x22;: 100,  &#x22;brave_api_key&#x22;: &#x22;...&#x22;,  &#x22;mcp_servers&#x22;: {    &#x22;docs&#x22;: {      &#x22;command&#x22;: &#x22;uvx&#x22;,      &#x22;args&#x22;: [&#x22;my-mcp-server&#x22;],      &#x22;env&#x22;: { &#x22;API_KEY&#x22;: &#x22;...&#x22; }    }  }}"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="config-fields">Config fields</h2><a class="sl-anchor-link" href="#config-fields"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Config fields”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="permissions">Permissions</h3><a class="sl-anchor-link" href="#permissions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Permissions”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code dir="auto">permissions.mode</code></td><td>string</td><td><code dir="auto">yolo</code>, <code dir="auto">ask</code>, <code dir="auto">auto</code> (default <code dir="auto">yolo</code>)</td></tr><tr><td><code dir="auto">permissions.allow</code></td><td>[]string</td><td>Glob patterns auto-approved in <code dir="auto">ask</code> mode</td></tr><tr><td><code dir="auto">permissions.deny</code></td><td>[]string</td><td>Glob patterns always denied</td></tr><tr><td><code dir="auto">permissions.model</code></td><td>string</td><td>Model for <code dir="auto">auto</code> mode evaluator</td></tr><tr><td><code dir="auto">permissions.rules</code></td><td>[]string</td><td>Natural-language rules for the evaluator</td></tr></tbody></table>
+<p><strong>Pattern format</strong>: <code dir="auto">Tool(argPattern)</code> — e.g. <code dir="auto">Bash(npm:*)</code>, <code dir="auto">Write(*.go)</code>, <code dir="auto">Edit(pkg/*)</code>. Case-insensitive tool names, glob-like arguments. Arg scoping now applies to <code dir="auto">grep</code>/<code dir="auto">find</code>/<code dir="auto">ls</code>/<code dir="auto">multiedit</code> (matched on their <code dir="auto">path</code>), <code dir="auto">fetch_content</code> (on its <code dir="auto">url</code>), and <code dir="auto">apply_patch</code> (matched against every file the patch touches).</p>
+<blockquote>
+<p><strong>Bash deny is not a security boundary.</strong> <code dir="auto">Bash(...)</code> rules match the <em>literal command string</em> by prefix/glob. A rule like <code dir="auto">Bash(rm -rf:*)</code> does <strong>not</strong> reliably block recursive deletes — it is trivially evaded by flag reordering (<code dir="auto">rm -fr</code>, <code dir="auto">rm -r -f</code>), absolute paths (<code dir="auto">/bin/rm -rf</code>), a leading space, or shell aliases. Use <code dir="auto">deny</code> to reduce accidents, not to contain an adversarial command. For real containment use <code dir="auto">mode: ask</code>/<code dir="auto">auto</code> (a human or model approves each call) and the path sandbox (<code dir="auto">path_scope</code>).</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="voice-calls">Voice calls</h3><a class="sl-anchor-link" href="#voice-calls"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Voice calls”</span></a></div>
+<p>Global config only; also set from <strong>Settings › Voice</strong> in <code dir="auto">moa serve</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code dir="auto">voice.provider</code></td><td>string</td><td>Plan a call uses: <code dir="auto">chatgpt-plan</code> or <code dir="auto">grok-plan</code> (default: ChatGPT, then Grok). Never a paid provider</td></tr><tr><td><code dir="auto">voice.paid_provider</code></td><td>string</td><td>Paid provider offered, on a tap, when the plan fails: <code dir="auto">openai-live-api</code> or <code dir="auto">xai-api</code> (default: the plan’s own)</td></tr><tr><td><code dir="auto">voice.backend_model</code></td><td>string</td><td>Model that works for the call (default <code dir="auto">gpt-6-sol</code>)</td></tr><tr><td><code dir="auto">voice.voice</code></td><td>string</td><td>Voice of ChatGPT-plan calls: <code dir="auto">cove</code> or <code dir="auto">sol</code> (default <code dir="auto">cove</code>)</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="paths--sandbox">Paths &#x26; sandbox</h3><a class="sl-anchor-link" href="#paths--sandbox"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Paths &#x26; sandbox”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code dir="auto">path_scope</code></td><td>string</td><td><code dir="auto">workspace</code> or <code dir="auto">unrestricted</code></td></tr><tr><td><code dir="auto">allowed_paths</code></td><td>[]string</td><td>Extra directories allowed outside workspace</td></tr><tr><td><code dir="auto">disable_sandbox</code></td><td>bool</td><td>Deprecated — use <code dir="auto">path_scope: "unrestricted"</code></td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="limits">Limits</h3><a class="sl-anchor-link" href="#limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Limits”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code dir="auto">max_budget</code></td><td>float</td><td>Max USD per run (0 = unlimited). Counts the run’s subagents too, including ones left running in the background: the run stops when the whole family has spent more than this</td></tr><tr><td><code dir="auto">max_turns</code></td><td>int</td><td>Max agent turns per run (0 = unlimited)</td></tr><tr><td><code dir="auto">max_tool_calls_per_turn</code></td><td>int</td><td>Max tool calls per turn (0 = unlimited)</td></tr><tr><td><code dir="auto">max_run_duration</code></td><td>string</td><td>Go duration, e.g. <code dir="auto">"30m"</code> (empty = unlimited)</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="features">Features</h3><a class="sl-anchor-link" href="#features"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Features”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code dir="auto">memory_enabled</code></td><td>bool</td><td><code dir="auto">true</code></td><td>Cross-session project memory</td></tr><tr><td><code dir="auto">auto_verify</code></td><td>bool</td><td><code dir="auto">false</code></td><td>Run verification checks automatically after changes</td></tr><tr><td><code dir="auto">brave_api_key</code></td><td>string</td><td></td><td>Enables the <code dir="auto">web_search</code> tool</td></tr><tr><td><code dir="auto">push_summaries</code></td><td>string</td><td><code dir="auto">"passive"</code></td><td>How push notifications announce an owner digesting a report and wake-on-event deliveries. <code dir="auto">passive</code> = no sound, one per project (per source for events) that replaces the previous one. <code dir="auto">active</code> = as loud as a finished run. <code dir="auto">off</code> = never. Questions and permissions are not affected: they are always urgent</td></tr><tr><td><code dir="auto">push_relay_url</code></td><td>string</td><td><code dir="auto">"https://moa-push-relay.ealeixandre.workers.dev"</code> (provisional; moves to <code dir="auto">https://push.letmoa.run</code>)</td><td>Origin of the native push relay. Change it only if you build the iOS app with your own APNs key and run your own relay (<code dir="auto">relay/</code>). HTTPS origin only (plain HTTP is accepted for a loopback relay under test). Read from the global config only</td></tr><tr><td><code dir="auto">cache_ttl</code></td><td>string</td><td><code dir="auto">"1h"</code></td><td>Interactive prompt-cache TTL. Only <code dir="auto">"5m"</code> changes behavior; any other value falls back to the 1h default. On Anthropic it also sets when the web UI warns that the cache has expired and offers <a href="/docs/web-ui/#prompt-cache-expiry-and-start-fresh">Start fresh</a></td></tr><tr><td><code dir="auto">cache_keepalive</code></td><td>object</td><td>all off</td><td>Global only. Keeps idle Anthropic conversations’ prompt cache warm by resending their last request with no output, so the next message does not pay a cold cache write. Switch it on per role in Settings → Cache keep-alive or here: <code dir="auto">owner</code>, <code dir="auto">session</code> and <code dir="auto">subagent</code> (a subagent only while it waits on a tool), each <code dir="auto">{"enabled": true}</code>. Settings shows what the pings cost today and an estimate of what they saved (the cold cache writes of the messages that found the cache ready), in catalog dollars. Optional per-role horizons (<code dir="auto">idle</code>, <code dir="auto">idle_large</code>, <code dir="auto">ask_user</code>, <code dir="auto">ask_user_large</code>, <code dir="auto">waiting</code>, <code dir="auto">waiting_large</code>, Go durations, <code dir="auto">"0"</code> = never; <code dir="auto">min_context_tokens</code>), plus <code dir="auto">large_context_tokens</code>, <code dir="auto">ping_every_1h</code> and <code dir="auto">ping_every_5m</code>. Pings are counted apart in the session’s usage and traced in <code dir="auto">keepalive.jsonl</code> beside the sessions directory</td></tr><tr><td><code dir="auto">stt_language</code></td><td>string</td><td><code dir="auto">"en"</code></td><td>Speech-to-text language hint (ISO-639-1, e.g. <code dir="auto">"es"</code>, <code dir="auto">"en"</code>). Avoids mis-detection on short clips. Use <code dir="auto">"auto"</code> to let the model detect</td></tr><tr><td><code dir="auto">stt_model</code></td><td>string</td><td><code dir="auto">"gpt-transcribe"</code></td><td>Speech-to-text model. <code dir="auto">"gpt-4o-mini-transcribe"</code> costs half as much per minute; <code dir="auto">"whisper-1"</code> is the older, slower model it replaced</td></tr><tr><td><code dir="auto">stt_vocabulary</code></td><td>string[]</td><td><code dir="auto">[]</code></td><td>Words the transcriber keeps getting wrong (names, jargon, product names). Accumulates across scopes: a project adds its terms to your global ones. Keep it short — long lists make transcription worse (max 50 terms)</td></tr><tr><td><code dir="auto">persistent_shell</code></td><td>bool</td><td><code dir="auto">true</code></td><td>Whether <code dir="auto">bash</code> persists working directory and exported env between calls in a session</td></tr><tr><td><code dir="auto">ask_user_async</code></td><td>bool</td><td><code dir="auto">true</code></td><td><code dir="auto">ask_user</code> in <code dir="auto">moa serve</code> sessions posts a durable question and returns at once; the answer arrives later as a <code dir="auto">question_answer</code> event. Set <code dir="auto">false</code> for the blocking <code dir="auto">ask_user</code>. Turning it off does not keep questions in use: resolve or withdraw them and let them drain first. Going back to a binary from before it is safe only with no runs or publications in flight and these three queries on <code dir="auto">tasks.sqlite</code> all returning 0: <code dir="auto">SELECT count(*) FROM questions WHERE state='open'</code>, <code dir="auto">SELECT count(*) FROM questions WHERE work='due'</code>, <code dir="auto">SELECT count(*) FROM task_notifications WHERE kind='question_answer' AND state IN ('pending','held','sent')</code></td></tr><tr><td><code dir="auto">compact_at</code></td><td>int</td><td><code dir="auto">0</code></td><td>Default auto-compaction threshold in tokens for sessions that set none of their own. <code dir="auto">0</code> = automatic: compaction waits for the model’s window. A session’s own limit always wins, and a subagent inherits its parent’s, falling back to this. Values under the engine’s floor (reserve + kept context + margin, ≈41k) are raised, since a lower threshold would compact on every turn. Editable from the web Settings sheet</td></tr><tr><td><code dir="auto">compact_strategy</code></td><td>string</td><td><code dir="auto">notify</code></td><td>What the agent gets before an <strong>automatic</strong> compaction, which otherwise arrives mid-task with no warning: anything it had worked out but not written down is replaced by the summary. <code dir="auto">plain</code> = no warning. <code dir="auto">notify</code> = a reminder as the threshold nears, so it can persist unfinished work first; costs nothing, since the notice rides on the next request. <code dir="auto">prepare</code> = a full turn to write things down before summarizing; more thorough, but costs an extra request. Subagents are never warned under any setting: they have no memory or checkpoint to write to, and their findings already travel back in their report. Editable from the web Settings sheet</td></tr><tr><td><code dir="auto">compact_model</code></td><td>string</td><td><code dir="auto">session</code></td><td>Model that writes compaction summaries. <code dir="auto">session</code> (or unset) = the session’s own model, which is how compaction has always behaved. Any model spec (<code dir="auto">terra</code>, <code dir="auto">sonnet</code>…) makes that model summarize instead. The summarizer request shares no cached prefix with the conversation. The chosen model needs its provider’s credentials; when they are missing the session’s model summarizes instead and the transcript says so. The same happens at run time: if that model fails with anything but an unrecoverable error (a temporary provider error, an overload, a usage limit), the summary is retried once with the session’s model, the transcript says <em>Summarized with ‹model› — ‹compact model› was unavailable (‹reason›)</em>, and your setting is left as it is. Authentication and invalid-request errors, a context too long for the model, and a refusal are not retried Editable from the web Settings sheet</td></tr><tr><td><code dir="auto">dreaming_reader_model</code></td><td>string</td><td><em>(unset)</em></td><td>Model that reads each changed sheet in the nightly dreaming. Unset means the default for the providers that are connected on the night: Haiku with only Anthropic, Luna otherwise. Only models whose one call fits the night’s budget are accepted; a stored value that does not fit, is unknown or has no credentials falls back to the default and the morning news says so. Global config only. Editable from the web Settings sheet</td></tr><tr><td><code dir="auto">dreaming_organizer_model</code></td><td>string</td><td><em>(unset)</em></td><td>Model that cross-checks and writes the dreaming’s plans. Unset means the default for the connected providers: Sonnet when Anthropic is connected, Sol with only OpenAI. Same rules as <code dir="auto">dreaming_reader_model</code>. Global config only. Editable from the web Settings sheet</td></tr><tr><td><code dir="auto">trim_disabled</code></td><td>bool</td><td><code dir="auto">false</code></td><td>Turn off the tool-result elision that runs <em>before</em> a compaction. On by default: when context crosses the threshold, older tool outputs are replaced by short placeholders that name what was elided, and the conversation continues without a summary; only when that no longer frees enough does the summarizer run. The transcript keeps the original outputs — the elision applies to what the model is sent. Set <code dir="auto">true</code> to go straight to compaction as before</td></tr><tr><td><code dir="auto">context_mode</code></td><td>string</td><td><code dir="auto">compact</code></td><td>Global only. How a context that reaches the compaction threshold is made smaller. <code dir="auto">compact</code> = summarize it, as always. <code dir="auto">prune</code> = the session’s own model folds closed spans of its context into short notes and elides heavy tool outputs, under rules the harness enforces: your messages are never folded or reworded, and everything pruned stays in the transcript, <code dir="auto">history</code> and <code dir="auto">/rewind</code>. When the prune is not valid after two attempts, or cannot free enough, the session compacts as usual. Applies to sessions, owners and subagents; read when a session or subagent is created, so live sessions switch on the next restart (each loses its prompt cache once, because the tool list gains <code dir="auto">prune</code>). The system prompt is not rebuilt on a prune: the book, <code dir="auto">AGENTS.md</code> and the date stay as they were until a reload, a Start fresh or a fallback compaction</td></tr><tr><td><code dir="auto">resume_after_restart</code></td><td>bool</td><td><code dir="auto">true</code></td><td>Global only. After <code dir="auto">moa serve</code> restarts (a deploy, or a crash), wake each session the restart cut mid-turn with a note of what was cut; a session working for a project owner is not woken, its owner gets one notice listing them. A turn paid with the backup API key, a session cut twice in a row, a cut more than an hour old, and everything after two crashes in a row stay stopped and are listed in one For you item per restart. A woken turn is never paid with the backup API key: with the plan exhausted it waits for the plan. Set <code dir="auto">false</code> to leave cut sessions stopped; owners are still told, without a turn</td></tr><tr><td><code dir="auto">update_check</code></td><td>bool</td><td><code dir="auto">true</code></td><td>Check GitHub for a newer stable Moa release (six-hour ETag cache); set <code dir="auto">false</code> to opt out</td></tr><tr><td><code dir="auto">events</code></td><td>object</td><td>absent</td><td>Wake-on-event sources (<code dir="auto">events.sources.&#x3C;name></code>). Each source is a webhook with its own <code dir="auto">secret</code>, a <code dir="auto">target</code> (<code dir="auto">{project:dir}</code>, <code dir="auto">{session:id}</code>, <code dir="auto">{owner:id|name}</code>, or <code dir="auto">"inbox"</code>), <code dir="auto">when_none</code> (<code dir="auto">inbox</code>/<code dir="auto">create</code>), <code dir="auto">when_many</code> (<code dir="auto">inbox</code>/<code dir="auto">latest</code>), <code dir="auto">create</code> (<code dir="auto">model</code>, <code dir="auto">thinking</code>, <code dir="auto">yolo</code>, <code dir="auto">title</code>), <code dir="auto">autorun</code> (default false; set true to start a turn), and <code dir="auto">rate</code> (auto-deliveries and session creations per rolling hour, default 10). <strong>Global-only</strong> — secrets live in <code dir="auto">~/.config/moa/config.json</code>. See <a href="/docs/automation/#event-hooks">Event hooks</a> and <code dir="auto">moa hooks</code></td></tr><tr><td><code dir="auto">preview</code></td><td>object</td><td>absent</td><td>The <a href="/docs/web-ui/#the-live-preview-proxy">Live Preview proxy</a> listener <code dir="auto">port</code> is remembered after activation. The web UI derives the public address separately for each browser; old configs may still contain <code dir="auto">public_url</code> as an API fallback. Running state is in memory, so restarting <code dir="auto">moa serve</code> never reopens the port. <strong>Global-only</strong> — a repository must not be able to tell Moa where to publish a proxy</td></tr><tr><td><code dir="auto">remote_mcp</code></td><td>object</td><td>absent</td><td>The <a href="/docs/automation/#remote-mcp-control">remote MCP control server</a>: <code dir="auto">enabled</code> (bool), <code dir="auto">listen</code> (default <code dir="auto">127.0.0.1:8091</code>; setting it also turns the server on) and <code dir="auto">public_url</code> (the HTTPS origin remote clients reach it through). It runs on its own listener that serves only <code dir="auto">/mcp</code>, <code dir="auto">/oauth/*</code> and <code dir="auto">/.well-known/*</code>. <strong>Global-only</strong> — a project config can neither turn it on nor change it</td></tr></tbody></table>
+<p>Start <code dir="auto">stt_vocabulary</code> empty and add words only once you catch the transcriber
+getting them wrong. It is a hint, not a substitution: listing a word biases
+spelling toward it, so a long list starts forcing your terms onto words that
+merely sound similar. Because it accumulates, your own name belongs in the
+global config and a project’s jargon in its <code dir="auto">.moa/config.json</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">stt_vocabulary</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span><span style="--0:#A6E3A1;--1:#2C6E1E">"goreleaser"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"Preact"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"esbuild"</span><span style="--0:#9399B2;--1:#5D5F6E">]</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{ &#x22;stt_vocabulary&#x22;: [&#x22;goreleaser&#x22;, &#x22;Preact&#x22;, &#x22;esbuild&#x22;] }"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="subagents">Subagents</h3><a class="sl-anchor-link" href="#subagents"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Subagents”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code dir="auto">subagent_max_turns</code></td><td>int</td><td><code dir="auto">100</code></td><td>Max agent turns per subagent run (0 = package default)</td></tr><tr><td><code dir="auto">subagent_max_run_duration</code></td><td>string</td><td><code dir="auto">"10m"</code></td><td>Max subagent wall-clock duration, Go duration (empty = package default)</td></tr><tr><td><code dir="auto">subagent_max_concurrent_async</code></td><td>int</td><td><code dir="auto">5</code></td><td>Max concurrent async subagents (0 = package default)</td></tr><tr><td><code dir="auto">subagent_allowed_models</code></td><td>[]string</td><td><code dir="auto">[]</code></td><td>Model IDs a subagent may run under. Empty = no restriction. Excluded models are hidden from the agent and refused if requested; a change applies to sessions already open, without a restart. The list governs the model a delegation explicitly asks for: a child that inherits the parent’s model still runs when that model is not listed. Editable from the web Settings sheet. <strong>Global-only.</strong></td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="models">Models</h3><a class="sl-anchor-link" href="#models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Models”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code dir="auto">pinned_models</code></td><td>[]string</td><td>Models shown as shortcuts in the web selector. Pinning or unpinning a model there updates this list. <strong>Global-only.</strong></td></tr><tr><td><code dir="auto">auto_title_model</code></td><td>string</td><td>Model for automatic session titles: <code dir="auto">auto</code> (default), <code dir="auto">off</code>, or a valid model spec/alias. After a new conversation accepts its first prompt, Auto sends that prompt to the selected available auxiliary provider; it does not retitle conversations restored with history. If the process stops while generation is in flight, the provisional title remains after restart. OpenAI Luna is selected when normal OpenAI completion credentials exist, otherwise Anthropic Haiku. Thus an Anthropic/xAI session can be sent to OpenAI, or an OpenAI/xAI session to Anthropic when Haiku is the fallback. Privacy-sensitive users should choose an explicit same-provider model or <code dir="auto">off</code>.</td></tr><tr><td><code dir="auto">session_brief_model</code></td><td>string</td><td>Model for web/Pulse session status briefs: <code dir="auto">auto</code> (default), <code dir="auto">off</code>, or a valid model spec/alias. Auto has the same cross-provider behavior as titles: a snippet of any session transcript can be sent to Luna, or to Haiku when it is the available fallback. Choose an explicit same-provider model or <code dir="auto">off</code> when that is not acceptable.</td></tr></tbody></table>
+<p>The xAI models are <code dir="auto">grok-4.7</code> (also available as <code dir="auto">grok</code>), <code dir="auto">grok-4.6</code>, and
+<code dir="auto">grok-4.5</code>. They
+always reason: see <a href="/docs/cli/#thinking-levels">Thinking levels</a>. A
+provider-qualified custom model such as <code dir="auto">xai/&#x3C;model-id></code> is accepted, but Moa
+has no context-window or pricing metadata for it unless it is in the built-in
+model registry.</p>
+<p>The Meta models are <code dir="auto">muse-spark-1.3</code> (also available as <code dir="auto">muse</code>) and
+<code dir="auto">muse-spark-1.3-contributor</code>. The contributor variant is much cheaper because
+Meta uses its prompts to improve their products. <code dir="auto">muse-ember-1.0</code> is Meta’s
+cheap execution model (Standard mode only, no alias); a request with more than
+200K input tokens, cache included, is billed entirely at its higher long-context
+rates. Muse models always reason, so <code dir="auto">off</code> resolves to the lowest effort.</p>
+<p>The OpenAI aliases <code dir="auto">sol</code>, <code dir="auto">astra</code>, <code dir="auto">terra</code> and <code dir="auto">luna</code> point at <code dir="auto">gpt-6.2-sol</code>,
+<code dir="auto">gpt-6.3-astra</code>, <code dir="auto">gpt-6.1-terra</code> and <code dir="auto">gpt-6-luna</code>; <code dir="auto">gpt-6</code> points at <code dir="auto">gpt-6-astra</code>.
+<code dir="auto">gpt-6.1-sol</code>, <code dir="auto">gpt-6-sol</code>, <code dir="auto">gpt-6-astra</code> and <code dir="auto">gpt-5.6-terra</code> stay selectable by ID.
+GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Astra, GPT-6.2 Sol and GPT-6.3 Astra map
+their five thinking positions to <code dir="auto">low</code>, <code dir="auto">medium</code>, <code dir="auto">high</code>, <code dir="auto">xhigh</code>, and <code dir="auto">max</code>,
+so the <code dir="auto">off</code> position selects the lowest reasoning effort rather than
+disabling reasoning.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="mcp-servers">MCP servers</h3><a class="sl-anchor-link" href="#mcp-servers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “MCP servers”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code dir="auto">mcp_servers</code></td><td>map</td><td>MCP server definitions (see example above)</td></tr><tr><td><code dir="auto">mcp_servers.&#x3C;name>.lazy</code></td><td>bool</td><td>Delay connecting until the first tool call after tool metadata has been discovered (default <code dir="auto">false</code>)</td></tr><tr><td><code dir="auto">mcp_servers.&#x3C;name>.idle_timeout</code></td><td>string</td><td>Close the server after this much time without tool calls; reconnect on the next call (Go duration, e.g. <code dir="auto">"15m"</code>; default unset = never)</td></tr><tr><td><code dir="auto">disabled_mcp_servers</code></td><td>[]string</td><td>Server names vetoed at this config level: the server stays configured but is never started. In a project file this is legacy — moa now records your vetoes in <a href="#your-project-state">your project state</a></td></tr><tr><td><code dir="auto">trusted_mcp_paths</code></td><td>[]string</td><td>Project dirs whose <code dir="auto">.mcp.json</code> is trusted. <strong>Global-only.</strong></td></tr><tr><td><code dir="auto">trusted_project_paths</code></td><td>[]string</td><td>Project dirs whose <code dir="auto">.moa/config.json</code> and <code dir="auto">.moa/tools/*</code> are auto-loaded without a trust prompt. <strong>Global-only.</strong></td></tr></tbody></table>
+<p>Moa also loads <code dir="auto">.mcp.json</code> files (Claude Code-compatible format):</p>
+<ul>
+<li><code dir="auto">~/.config/moa/.mcp.json</code> — always loaded</li>
+<li><code dir="auto">&#x3C;cwd>/.mcp.json</code> — loaded only when the path is trusted</li>
+</ul>
+<div class="sl-heading-wrapper level-h4"><h4 id="transports-local-command-or-remote-url">Transports: local command or remote URL</h4><a class="sl-anchor-link" href="#transports-local-command-or-remote-url"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Transports: local command or remote URL”</span></a></div>
+<p>A server entry declares <strong>exactly one</strong> transport:</p>
+<ul>
+<li><code dir="auto">command</code> (+ optional <code dir="auto">args</code>, <code dir="auto">env</code>) — stdio: Moa spawns the server as a local
+subprocess.</li>
+<li><code dir="auto">url</code> (+ optional <code dir="auto">headers</code>) — streamable HTTP: Moa connects to a remote
+endpoint. Only <code dir="auto">http</code> and <code dir="auto">https</code> are accepted.</li>
+</ul>
+<p><code dir="auto">lazy</code> and <code dir="auto">idle_timeout</code> are available per <strong>local command-based server</strong>. They
+are not supported for remote URL servers; an entry setting either key on a
+remote server is rejected. For example, in <code dir="auto">~/.config/moa/config.json</code>:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">mcp_servers</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">playwright</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"bun"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">args</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span><span style="--0:#A6E3A1;--1:#2C6E1E">"x"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"@playwright/mcp@latest"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"--headless"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"--isolated"</span><span style="--0:#9399B2;--1:#5D5F6E">],</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">lazy</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#FAB387;--1:#A54107">true</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">idle_timeout</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"15m"</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;mcp_servers&#x22;: {    &#x22;playwright&#x22;: {      &#x22;command&#x22;: &#x22;bun&#x22;,      &#x22;args&#x22;: [&#x22;x&#x22;, &#x22;@playwright/mcp@latest&#x22;, &#x22;--headless&#x22;, &#x22;--isolated&#x22;],      &#x22;lazy&#x22;: true,      &#x22;idle_timeout&#x22;: &#x22;15m&#x22;    }  }}"><div></div></button></div></figure></div>
+<p>Servers without these keys still start when a session opens and stay connected
+until it closes. An <code dir="auto">idle_timeout</code> alone retains eager initial discovery; <code dir="auto">lazy</code>
+alone stays connected once used. A lazy server needs its tool names, schemas and
+descriptions before the model can call it. On a cache miss (for instance a new
+server or a changed command), Moa connects once to discover its tools, then
+closes it; subsequent sessions can advertise those tools without starting it.
+The first call after a lazy start or idle close waits for the server to reconnect.
+After an idle close, the first tool result notes that state held by the old
+process (such as open browser pages or logins) is gone.
+The metadata cache is in the OS user cache directory (<code dir="auto">moa/mcp-tools</code>); it
+contains tool definitions, not tool results or config credentials. Its key
+includes the server name, working directory, command, arguments and
+environment. Changing those invalidates its cached metadata.
+If a server changes its tools without a config change (for example an <code dir="auto">@latest</code>
+package update), use <strong>Restart</strong> in the MCP panel to rediscover its tools; new
+tools cannot be advertised from an old cached list before that. These keys work
+in both config levels and in the global or trusted project <code dir="auto">.mcp.json</code> (under
+<code dir="auto">mcpServers</code> there); same-name entries replace rather than extend one another.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">mcpServers</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">local</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"uvx"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">args</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span><span style="--0:#A6E3A1;--1:#2C6E1E">"my-mcp-server"</span><span style="--0:#9399B2;--1:#5D5F6E">]</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">relay</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">url</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"https://relay.example.com/mcp"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">headers</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">Authorization</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"Bearer ..."</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;mcpServers&#x22;: {    &#x22;local&#x22;: { &#x22;command&#x22;: &#x22;uvx&#x22;, &#x22;args&#x22;: [&#x22;my-mcp-server&#x22;] },    &#x22;relay&#x22;: {      &#x22;url&#x22;: &#x22;https://relay.example.com/mcp&#x22;,      &#x22;headers&#x22;: { &#x22;Authorization&#x22;: &#x22;Bearer ...&#x22; }    }  }}"><div></div></button></div></figure></div>
+<p>Setting both <code dir="auto">command</code> and <code dir="auto">url</code> — or neither — is a configuration error and the
+file is rejected. <code dir="auto">headers</code> are sent on every request to that endpoint, so they
+are where static credentials go; they are stored in plain text in the config
+file like any other key there. Credentials embedded in the URL itself
+(<code dir="auto">https://user:pass@host/mcp</code>) are rejected — the URL is shown in the MCP panel
+and written to logs, so it is not a place for secrets.</p>
+<p>A remote server that answers <code dir="auto">401</code> shows up in the MCP panel as needing sign-in,
+with a <strong>Connect</strong> button (<strong>Reconnect</strong> once a previous sign-in has expired).
+Moa supports servers that follow the MCP authorization spec: it discovers the
+authorization server, registers itself with a loopback redirect
+(<code dir="auto">http://127.0.0.1:&#x3C;port>/callback</code>) and uses PKCE. Sign in on the page that
+opens; it ends on a <code dir="auto">127.0.0.1</code> address that does not load — paste that address
+into the panel. Tokens are kept in <code dir="auto">mcp-oauth.json</code> in the config directory
+(mode <code dir="auto">0600</code>), shared by every session, and renewed automatically. Once signed
+in, the OAuth token replaces any static <code dir="auto">Authorization</code> header for that server.
+Servers that require a pre-registered OAuth client are not supported. To drop a
+sign-in, use <strong>Sign out</strong> on the server in the MCP panel: the server goes back to
+needing sign-in in every open session.</p>
+<p>Redirects are never followed: <code dir="auto">headers</code> would be re-sent to whatever origin a
+<code dir="auto">30x</code> points at, so a redirecting endpoint fails the request instead.</p>
+<p>A remote server has no process to supervise: it shows up in the MCP panel like
+any other server, and enable/disable/restart just drop and re-dial the
+connection. If the connection is lost the server is reported as exited and can be
+restarted. The endpoint is an outbound connection to an address <strong>you</strong>
+configured — Moa applies no network policy beyond the scheme check, exactly as
+with automation <code dir="auto">callback_url</code>s.</p>
+<p>In <code dir="auto">moa serve</code>, the first prompt of a new session waits up to 16 seconds for
+its MCP servers to finish starting, so their tools are there from the first
+turn. A server that fails, or is still starting after that, does not hold the
+turn: its tools join once it is ready.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="acp-agents">ACP agents</h3><a class="sl-anchor-link" href="#acp-agents"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “ACP agents”</span></a></div>
+<p>Any coding agent that speaks the <a href="https://agentclientprotocol.com">Agent Client Protocol</a>
+over stdio can run moa sessions, as Antigravity does: the agent keeps its own
+loop, tools and history, and moa shows what it does. Each entry becomes a
+provider with its own group in the model selector, for sessions and owners.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><code dir="auto">acp_agents</code></td><td>map</td><td>Agents by id. <strong>Global-only.</strong> The id names the provider; it may not be a built-in provider, model or alias</td></tr><tr><td><code dir="auto">acp_agents.&#x3C;id>.command</code></td><td>string</td><td>Executable that speaks ACP on stdin/stdout (required)</td></tr><tr><td><code dir="auto">acp_agents.&#x3C;id>.args</code></td><td>[]string</td><td>Its arguments</td></tr><tr><td><code dir="auto">acp_agents.&#x3C;id>.env</code></td><td>map</td><td>Environment variables added to moa’s</td></tr><tr><td><code dir="auto">acp_agents.&#x3C;id>.label</code></td><td>string</td><td>Name shown in the UI (default: the id)</td></tr><tr><td><code dir="auto">acp_agents.&#x3C;id>.default_model</code></td><td>string</td><td>Model the agent uses when a session picks the agent itself (model <code dir="auto">&#x3C;id></code>); default: the agent’s own</td></tr></tbody></table>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">acp_agents</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">myagent</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"/usr/local/bin/my-agent"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">args</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span><span style="--0:#A6E3A1;--1:#2C6E1E">"acp"</span><span style="--0:#9399B2;--1:#5D5F6E">],</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">label</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"My Agent"</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;acp_agents&#x22;: {    &#x22;myagent&#x22;: { &#x22;command&#x22;: &#x22;/usr/local/bin/my-agent&#x22;, &#x22;args&#x22;: [&#x22;acp&#x22;], &#x22;label&#x22;: &#x22;My Agent&#x22; }  }}"><div></div></button></div></figure></div>
+<p>The agent’s models are the ones it advertises (<code dir="auto">configOptions</code>, category
+<code dir="auto">model</code>), read once in the background when moa serve starts with an agent it
+has not seen, and refreshed whenever a session opens. Name one as
+<code dir="auto">&#x3C;id>/&#x3C;model id></code>, split at the first <code dir="auto">/</code>: <code dir="auto">myagent/vendor/model-x</code> is model
+<code dir="auto">vendor/model-x</code> of <code dir="auto">myagent</code>, even before its list is known. Each session runs
+one agent process in the session’s directory, reopens its conversation after a
+restart (<code dir="auto">session/resume</code> or <code dir="auto">session/load</code>), gets moa’s session tools as an
+HTTP MCP server and moa’s context as the first prompt’s assistant-audience
+block. The calls the agent asks permission for follow the session’s permission
+mode.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="project-directory-moa">Project directory: <code dir="auto">.moa/</code></h2><a class="sl-anchor-link" href="#project-directory-moa"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Project directory: .moa/”</span></a></div>
+<p>Project-specific files live in <code dir="auto">&#x3C;cwd>/.moa/</code>:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Path</th><th>Purpose</th></tr></thead><tbody><tr><td><code dir="auto">config.json</code></td><td>Project config (merged with global)</td></tr><tr><td><code dir="auto">verify.json</code></td><td>Verification commands for the <code dir="auto">verify</code> tool</td></tr><tr><td><code dir="auto">hooks.json</code></td><td>Declarative lifecycle hooks (<code dir="auto">PreToolUse</code>, <code dir="auto">PostToolUse</code>, <code dir="auto">Stop</code>)</td></tr><tr><td><code dir="auto">tools/*.json</code></td><td>Custom <a href="/docs/tools/#custom-script-tools">script tools</a></td></tr><tr><td><code dir="auto">skills/&#x3C;name>/SKILL.md</code></td><td>Project <a href="/docs/web-ui/#skills-and-reload">skills</a></td></tr></tbody></table>
+<p><code dir="auto">config.json</code>, <code dir="auto">hooks.json</code>, and <code dir="auto">tools/*.json</code> are only loaded for directories
+listed in the global <code dir="auto">trusted_project_paths</code>; <code dir="auto">.mcp.json</code> needs
+<code dir="auto">trusted_mcp_paths</code>. Until a path is trusted, moa uses the global config (and
+global <code dir="auto">~/.config/moa/hooks.json</code>) alone. In the web UI, the MCP banner offers
+<strong>Trust &#x26; Load</strong> to add the current directory to <code dir="auto">trusted_mcp_paths</code>;
+<code dir="auto">trusted_project_paths</code> is edited by hand in <code dir="auto">~/.config/moa/config.json</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="declarative-hooks-moahooksjson">Declarative hooks (<code dir="auto">.moa/hooks.json</code>)</h2><a class="sl-anchor-link" href="#declarative-hooks-moahooksjson"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Declarative hooks (.moa/hooks.json)”</span></a></div>
+<p>Project hooks live in <code dir="auto">&#x3C;cwd>/.moa/hooks.json</code> (loaded only when <code dir="auto">&#x3C;cwd></code> is in
+<code dir="auto">trusted_project_paths</code>), and optional global hooks live in
+<code dir="auto">~/.config/moa/hooks.json</code> (always loaded). Global rules run before project
+rules so global guardrails cannot be bypassed by repository rules. Changes to
+<code dir="auto">hooks.json</code> take effect when starting a new session.</p>
+<p>Three events are supported:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">PreToolUse</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">matcher</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"bash"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"scripts/check-bash.sh"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">timeout</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"5s"</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">],</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">PostToolUse</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">matcher</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"edit|write|multiedit|apply_patch"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"gofmt -w ."</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">timeout</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"10s"</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">],</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">Stop</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">[</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">command</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"scripts/check-stop.sh"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">timeout</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"15s"</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;PreToolUse&#x22;: [    {      &#x22;matcher&#x22;: &#x22;bash&#x22;,      &#x22;command&#x22;: &#x22;scripts/check-bash.sh&#x22;,      &#x22;timeout&#x22;: &#x22;5s&#x22;    }  ],  &#x22;PostToolUse&#x22;: [    {      &#x22;matcher&#x22;: &#x22;edit|write|multiedit|apply_patch&#x22;,      &#x22;command&#x22;: &#x22;gofmt -w .&#x22;,      &#x22;timeout&#x22;: &#x22;10s&#x22;    }  ],  &#x22;Stop&#x22;: [    {      &#x22;command&#x22;: &#x22;scripts/check-stop.sh&#x22;,      &#x22;timeout&#x22;: &#x22;15s&#x22;    }  ]}"><div></div></button></div></figure></div>
+<ul>
+<li><strong><code dir="auto">matcher</code></strong>: tool name pattern for <code dir="auto">PreToolUse</code> / <code dir="auto">PostToolUse</code> (<code dir="auto">""</code> or <code dir="auto">"*"</code>
+matches all tools; <code dir="auto">|</code> separates non-empty exact names or glob patterns such as
+<code dir="auto">"edit|write|multiedit|apply_patch"</code> or <code dir="auto">"mcp_*"</code>). Optional for <code dir="auto">Stop</code>.</li>
+<li><strong><code dir="auto">command</code></strong>: shell command run via <code dir="auto">bash -c</code> inside the workspace root. Each
+hook receives a JSON event payload on <code dir="auto">stdin</code> (<code dir="auto">event</code>, <code dir="auto">tool_name</code>,
+<code dir="auto">tool_input</code>/<code dir="auto">tool_output</code>, <code dir="auto">cwd</code>, and for <code dir="auto">Stop</code>: <code dir="auto">stop_hook_active</code>,
+<code dir="auto">retry_count</code>, <code dir="auto">tools_used</code>) plus <code dir="auto">MOA_HOOK_EVENT</code>, <code dir="auto">MOA_TOOL_NAME</code>, <code dir="auto">MOA_CWD</code>,
+and <code dir="auto">MOA_STOP_RETRY</code> environment variables.</li>
+<li><strong><code dir="auto">timeout</code></strong>: positive Go duration string (default <code dir="auto">10s</code>, maximum <code dir="auto">60s</code>).
+Exceeding the timeout or cancelling the run kills the hook’s entire process
+group immediately.</li>
+<li><strong>Exit codes (fail-open on hook errors)</strong>:
+<ul>
+<li><code dir="auto">PreToolUse</code>: <code dir="auto">0</code> allows execution; <code dir="auto">2</code> blocks the tool call and returns
+trimmed <code dir="auto">stderr</code>/<code dir="auto">stdout</code> (capped at 4 KiB) to the model; any other non-zero
+exit (e.g. <code dir="auto">127</code> command not found) or timeout is logged as a warning and
+allows execution so a broken script cannot brick the session. Runs after
+permission checks and applies to subagents and Antigravity MCP calls too.</li>
+<li><code dir="auto">PostToolUse</code>: <code dir="auto">0</code> or <code dir="auto">2</code> with non-empty <code dir="auto">stderr</code>/<code dir="auto">stdout</code> (capped at 4 KiB)
+appends feedback to the tool result (skipped after human permission
+rejections); other non-zero exits or timeouts are logged and ignored.</li>
+<li><code dir="auto">Stop</code>: <code dir="auto">0</code> allows the run to finish; <code dir="auto">2</code> injects trimmed <code dir="auto">stderr</code>/<code dir="auto">stdout</code>
+as internal feedback and continues the loop, strictly capped at <strong>2 retries
+per run</strong> to prevent infinite loops; other non-zero exits or timeouts are
+logged and allow completion.</li>
+</ul>
+</li>
+<li><strong>Safety &#x26; degradation</strong>: project <code dir="auto">hooks.json</code> requires <code dir="auto">trusted_project_paths</code>
+and is resolved with symlinks checked against the workspace and active path
+policy. Missing or invalid files log a warning and degrade cleanly without
+breaking session startup.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="your-project-state">Your project state</h2><a class="sl-anchor-link" href="#your-project-state"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Your project state”</span></a></div>
+<p><code dir="auto">~/.config/moa/projects/&#x3C;hash>/state.json</code> holds what moa records about a
+project <strong>on your behalf</strong>, kept out of the repository:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Written when</th></tr></thead><tbody><tr><td><code dir="auto">permission_allow</code></td><td>You approve a tool call with “always allow”</td></tr><tr><td><code dir="auto">disabled_mcp_servers</code></td><td>You switch a server off with the <code dir="auto">project</code> scope</td></tr><tr><td><code dir="auto">config</code></td><td>Never — this one is yours to edit (see below)</td></tr></tbody></table>
+<p>The split follows who the decision belongs to. <code dir="auto">.moa/config.json</code> describes the
+project — which MCP servers it uses, what its limits are — and is meant to be
+committed and shared. Approving a command on your machine is not that: it used
+to be appended to the project’s config file, so a click produced a diff nobody
+wanted to commit, and it followed the repository to everyone who cloned it.</p>
+<p>This also keeps moa from writing into the checkout at all during a normal
+session, which is what previously made a shared checkout unusable: the file was
+created with private permissions, so whoever approved something first owned it.</p>
+<p>Consequences worth knowing:</p>
+<ul>
+<li>A <code dir="auto">project</code>-scoped MCP veto is now yours alone; it no longer travels with the
+repository. To keep a server out of a project for everybody, don’t declare it
+in <code dir="auto">.moa/config.json</code>.</li>
+<li>The <code dir="auto">project</code> scope no longer requires trusting the project, because nothing
+is written there. Trust still governs whether the project’s own config,
+script tools and <code dir="auto">.mcp.json</code> are loaded.</li>
+<li><code dir="auto">allow</code> patterns already present in a <code dir="auto">.moa/config.json</code> keep working, and so
+does a <code dir="auto">disabled_mcp_servers</code> entry left there by an older moa. Moa cannot
+tell a deliberate team policy from a leftover click, so nothing is migrated
+or removed — move them yourself if you want them gone.</li>
+<li>The state is per workspace path, hashed the same way <a href="/docs/tools/#memory">memory</a>
+scopes its project facts. Moving a checkout starts a fresh state.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="settings-for-one-project-without-touching-the-repository">Settings for one project, without touching the repository</h3><a class="sl-anchor-link" href="#settings-for-one-project-without-touching-the-repository"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Settings for one project, without touching the repository”</span></a></div>
+<p>The <code dir="auto">config</code> block takes the same fields as <code dir="auto">config.json</code>, for settings you
+want in this project but not in its repository — for example, a turn limit you
+prefer here:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">config</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">max_turns</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#FAB387;--1:#A54107">40</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;config&#x22;: {    &#x22;max_turns&#x22;: 40  }}"><div></div></button></div></figure></div>
+<p>Moa never writes this block; it is yours to edit. It is applied after global
+config and after the project’s own, so it wins over both — but through the same
+merge rules, so <code dir="auto">max_turns</code>, <code dir="auto">max_tool_calls_per_turn</code> and <code dir="auto">max_run_duration</code>
+can only be <strong>tightened</strong>: if your global config caps runs at 50 turns, asking
+for 500 here still gives you 50. <code dir="auto">max_budget</code> is the exception and takes any
+explicit value, matching how the project’s own config has always behaved. No
+trust prompt is involved, because the file is yours rather than the checkout’s.</p>
+<p>It takes the same fields as <code dir="auto">config.json</code>, which includes the ones that widen
+what moa may do — <code dir="auto">permissions</code>, <code dir="auto">path_scope</code>, <code dir="auto">allowed_paths</code>, <code dir="auto">mcp_servers</code>.
+That is intended, since the file is your own and no repository can write to it,
+but it does mean a stray <code dir="auto">"path_scope": "unrestricted"</code> here applies with no
+prompt. It cannot grant trust: <code dir="auto">trusted_project_paths</code> and <code dir="auto">trusted_mcp_paths</code>
+are global-only and ignored at this level, so a project cannot come to trust
+itself through it.</p>
+<p>Use it when the setting is about <em>how you work here</em>, and <code dir="auto">.moa/config.json</code>
+when it is about the project itself and should reach everyone who clones it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="environment-variables">Environment variables</h2><a class="sl-anchor-link" href="#environment-variables"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Environment variables”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Variable</th><th>Purpose</th></tr></thead><tbody><tr><td><code dir="auto">ANTHROPIC_API_KEY</code> / <code dir="auto">OPENAI_API_KEY</code> / <code dir="auto">XAI_API_KEY</code> / <code dir="auto">META_API_KEY</code></td><td>Provider credentials (see <a href="/docs/quickstart/">Quickstart</a>). An environment key takes precedence over the stored credential for that provider; in particular, <code dir="auto">XAI_API_KEY</code> selects the metered <code dir="auto">api.x.ai</code> API-key route and eclipses a stored xAI OAuth login, and <code dir="auto">META_API_KEY</code> eclipses a stored Muse subscription login.</td></tr><tr><td><code dir="auto">MOA_CONFIG_DIR</code></td><td>Moves everything moa stores about itself (default <code dir="auto">~/.config/moa</code>): <code dir="auto">config.json</code>, credentials, sessions, skills, memory, attachments. See <a href="#running-two-instances">Running two instances</a></td></tr><tr><td><code dir="auto">MOA_SERVE_TOKEN</code></td><td>Shared secret for <code dir="auto">moa serve</code> opt-in authentication; equivalent to <code dir="auto">--token</code> (see <a href="/docs/web-ui/#security">Web UI</a>)</td></tr><tr><td><code dir="auto">MOA_AUTOMATION_TOKEN</code></td><td>Shared secret enabling the inbound <a href="/docs/automation/">Automation API</a>; equivalent to <code dir="auto">--automation-token</code>. Separate from <code dir="auto">MOA_SERVE_TOKEN</code></td></tr><tr><td><code dir="auto">MOA_NO_UPDATE_CHECK=1</code></td><td>Disables the best-effort GitHub release check for this process</td></tr><tr><td><code dir="auto">MOA_DEBUG_CACHE=1</code></td><td>Prompt-cache diagnostics, off by default; set it in the service environment and restart. Logs one <code dir="auto">request shape</code> line per request, a <code dir="auto">request fingerprint</code> line per Anthropic request (first block that differs from the previous request, where the shared prefix ends, cache marks with their TTL, and whether the previous request is still a prefix — across runs too) and an <code dir="auto">anthropic response</code> line with the <code dir="auto">request-id</code>. Hashes, sizes and positions only: never message content, tokens or secrets. Failure logs are always on. The plan-quota percentage and reset of each window are always stored on the assistant message (<code dir="auto">rate_limit</code>), flag or not; a request that fails without producing a message leaves no record</td></tr><tr><td><code dir="auto">MOA_ATTACHMENTS_DIR</code></td><td>Base directory for <code dir="auto">moa serve</code> attachment staging (default <code dir="auto">/tmp/moa-&#x3C;uid></code>); detailed in <a href="/docs/web-ui/">Web UI</a></td></tr><tr><td><code dir="auto">MOA_SERVE_STATIC_DIR</code></td><td>Serve the web UI from this directory instead of the build embedded in the binary; for frontend development (see <a href="/docs/web-ui/#frontend-development">Web UI</a>)</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="running-two-instances">Running two instances</h2><a class="sl-anchor-link" href="#running-two-instances"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Running two instances”</span></a></div>
+<p>Everything moa keeps about itself lives in one directory, <code dir="auto">~/.config/moa</code> by
+default. <code dir="auto">MOA_CONFIG_DIR</code> moves all of it — config, credentials, sessions,
+skills, memory, attachments — so two instances can run on one machine
+without sharing anything:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#CDD6F4;--1:#4C4F69">MOA_CONFIG_DIR</span><span style="--0:#94E2D5;--1:#116B70">=</span><span style="--0:#A6E3A1;--1:#2C6E1E">~/.config/moa-work</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#89B4FA;--0fs:italic;--1:#1A57D1;--1fs:italic">moa</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">serve</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">--port</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#FAB387;--1:#A54107">8081</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="MOA_CONFIG_DIR=~/.config/moa-work moa serve --port 8081"><div></div></button></div></figure></div>
+<p>Each instance keeps its own API keys, model defaults, MCP servers and history.
+The one thing outside it is the temporary staging area for web-UI attachments,
+shared per user account and overridable with <code dir="auto">MOA_ATTACHMENTS_DIR</code>.</p>
+<p>The variable points moa at a <em>different</em> directory; it does not move what is
+already in the old one. A fresh <code dir="auto">MOA_CONFIG_DIR</code> therefore starts empty — no
+credentials, no history, no skills — and the previous state stays untouched in
+<code dir="auto">~/.config/moa</code>. Copy across whatever you want to keep:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#89B4FA;--0fs:italic;--1:#1A57D1;--1fs:italic">cp</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">~/.config/moa/auth.json</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">~/.config/moa-work/</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="cp ~/.config/moa/auth.json ~/.config/moa-work/"><div></div></button></div></figure></div>
+<p>If you were already setting <code dir="auto">MOA_CONFIG_DIR</code> before moa 0.24, note that it used
+to move only part of the state: credentials and attachments followed it, while
+<code dir="auto">config.json</code>, sessions and skills stayed in the home directory. Now
+that all of it moves together, that leftover state is no longer read — move the
+files you still want into the override directory.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="two-people-on-one-machine">Two people on one machine</h3><a class="sl-anchor-link" href="#two-people-on-one-machine"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Two people on one machine”</span></a></div>
+<p>Give each person a Unix account instead. Separate accounts already separate
+everything above, and the isolation is enforced by the operating system rather
+than by moa: one account cannot read the other’s credentials even if moa has a
+bug.</p>
+<p>Give each account its own checkout as well. A single checkout shared through
+group permissions does not currently work: moa writes <code dir="auto">&#x3C;project>/.moa/</code> with
+private permissions, so whoever triggers the first write owns it and the other
+account can no longer read the project’s <code dir="auto">verify.json</code>, skills or script tools.</p>
+<p>Moa is a single-user tool by design. It has no notion of who is asking: no
+per-user permissions, no ownership on sessions, no way to scope what one
+person’s agent may touch. Sharing one moa between two people means sharing one
+identity and one set of credentials, so keep the accounts separate rather than
+expecting moa to tell them apart.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="agentsmd"><code dir="auto">AGENTS.md</code></h2><a class="sl-anchor-link" href="#agentsmd"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “AGENTS.md”</span></a></div>
+<p>Moa discovers <code dir="auto">AGENTS.md</code> files from the working directory upward and from <code dir="auto">~/.config/moa/</code>. Their content is injected into the system prompt as project instructions. This is the main way to give the agent persistent rules, preferences, conventions and prohibitions. Reusable workflows belong in skills and executable procedures in scripts or registered tools; do not put either category in memory.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n"> <a href="https://github.com/e-aleixandre/moa/edit/main/docs/configuration.md" class="sl-flex print:hidden astro-eez2twj6"><svg aria-hidden="true" class="astro-eez2twj6 astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a>  </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/docs/cli/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">CLI reference</span> </span> </a> <a href="/docs/tools/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Tools</span> </span> </a> </div>   </footer>  </div> </div>   </main> </div> </div>  </div> </div>  </body></html>

@@ -275,11 +275,11 @@ creations are capped per source at <code dir="auto">rate</code> events per rolli
 overflow stays in the inbox and a single push says the source is rate-limited.</p>
 <p><strong>When it waits, it says why.</strong> An event left in the inbox records a
 <code dir="auto">pending_reason</code> — <code dir="auto">inbox</code>, <code dir="auto">no_session</code>, <code dir="auto">many_sessions</code>, <code dir="auto">session_unavailable</code>,
-<code dir="auto">session_busy</code>, <code dir="auto">rate_limited</code> or <code dir="auto">owner_unavailable</code> — so the row explains
+<code dir="auto">session_busy</code>, <code dir="auto">delivery_failed</code>, <code dir="auto">rate_limited</code> or <code dir="auto">owner_unavailable</code> — so the row explains
 itself instead of leaving you to guess whether the project had no session or
 too many. Those are stable API tokens; the web client turns them into readable
 copy.</p>
-<p><strong>Deciding by hand</strong> is yours: <code dir="auto">GET /api/events</code>,
+<p><strong>Deciding by hand</strong> is yours: <code dir="auto">GET /api/events</code>, <code dir="auto">GET /api/events/{id}</code>,
 <code dir="auto">POST /api/events/{id}/route</code> (<code dir="auto">{session_id}</code>, <code dir="auto">{owner_id}</code> or
 <code dir="auto">{new:true, model, thinking}</code>),
 <code dir="auto">POST /api/events/{id}/dismiss</code>, and <code dir="auto">POST /api/events/dismiss</code> (<code dir="auto">{source}</code>) sit
@@ -294,11 +294,12 @@ owner’s conversation is reached with <code dir="auto">owner_id</code>, never w
 answers <code dir="auto">409</code> and leaves the event in the inbox. Delivery claims
 the event (<code dir="auto">new</code> → <code dir="auto">routing</code>) before sending, so two concurrent decisions cannot
 deliver it twice.</p>
-<p>The <strong>Events</strong> view (formerly Inbox) keeps settled events as read-only details:
-an ignored event says <strong>Ignored</strong>, a delivery in progress says <strong>Delivering</strong>,
-and a routed event
-whose destination session is no longer available says so alongside its source,
-arrival time and payload. Only events still in state <code dir="auto">new</code> can be routed again.
+<p>In <strong>Events</strong> (formerly Inbox), select a row to read the full event. The list
+flags previews with <code dir="auto">has_more</code>; the detail endpoint returns the full stored
+body and payload. A routed event names the destination <code dir="auto">session_id</code> (also
+<code dir="auto">routed_to</code>), including for owners. <strong>Go to message</strong> opens the conversation
+at <code dir="auto">message_id</code>; older deliveries without one offer <strong>Open session</strong> instead.
+If the destination has gone away, the event is still readable.
 This is separate from <a href="/docs/web-ui/#for-you">For you</a>, which collects questions,
 news and task requests. The rename does not change the <code dir="auto">inbox</code> routing token,
 <code dir="auto">pending_reason</code> values or <code dir="auto">/api/events</code> routes.</p>

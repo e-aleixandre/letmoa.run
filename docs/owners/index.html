@@ -381,6 +381,12 @@ what was decided), <strong>Uso</strong> (how it is used, screen by screen), <str
 a valid value, a guess is not.</p>
 <p>The area is the path: there is no per-area index file to keep in sync, and
 <code dir="auto">list path=areas/erp/</code> reads the titles from the frontmatter.</p>
+<p>For a long sheet, <code dir="auto">book action=outline path=…</code> lists Markdown headings with
+line ranges (including subsections), ignoring fenced code. To read <code dir="auto">L12-L29</code>,
+use <code dir="auto">book action=read path=… start_line=12 end_line=29</code>. Both bounds are
+inclusive and optional (first line through EOF by default). Use a byte
+<code dir="auto">offset</code> instead of line numbers to continue a truncated page. For <code dir="auto">outline</code>,
+the offset refers to the rendered index, not the source file.</p>
 <p>Truth in <code dir="auto">areas/</code> is the <strong>canonical branch</strong>, recorded once at creation as
 <code dir="auto">canonical_ref</code> in <code dir="auto">owner.json</code> (<code dir="auto">origin/HEAD</code>, else <code dir="auto">master</code> or <code dir="auto">main</code> if one
 of them exists; empty outside git). It is in the owner’s prompt and in every

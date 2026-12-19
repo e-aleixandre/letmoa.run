@@ -77,6 +77,8 @@
 <li><strong>Tool calling</strong> with filesystem sandboxing and path policies</li>
 <li><strong>Permissions</strong>: <code dir="auto">yolo</code>, <code dir="auto">ask</code>, or <code dir="auto">auto</code> (AI-evaluated) modes</li>
 <li><strong>Goal mode</strong>: autonomous maker→verifier loop that works toward an objective until a read-only verifier judges it done</li>
+<li><strong><a href="/docs/web-ui/#quick-terminal">Quick terminal</a></strong>: type or dictate a shell task without creating a session</li>
+<li><strong><a href="/docs/tools/#web-search">Web search</a></strong>: use connected plans or a configured search API</li>
 <li><strong>Sessions</strong>: persist, resume, browse previous conversations</li>
 <li><strong>Subagents</strong>: spawn child agents, sync or async</li>
 <li><strong>Memory</strong>: cross-session persistent project notes</li>
@@ -85,8 +87,8 @@
 <li><strong>Checkpoint / undo</strong>: revert file changes per agent turn</li>
 <li><strong>Context compaction</strong>: when context grows large, old tool outputs are trimmed first (a line in the transcript says how much was freed) and the conversation is summarized only when that is not enough — by the session’s model or by a <a href="/docs/configuration/#features">summarizer you choose</a></li>
 <li><strong>MCP</strong>: connect external tool servers, local or remote; remote servers that need a login sign in with OAuth from the session’s MCP page</li>
-<li><strong>Mid-run messages</strong>: what you send while the agent works is <a href="/docs/web-ui/#queued-commands-and-mid-run-messages">queued</a> and read at its next step; one tap brings the whole queue back to the input</li>
-<li><strong><a href="/docs/web-ui/#rewind">Rewind</a></strong>: go back to any message of yours, edit it and send it again; the branch you leave stays reachable</li>
+<li><strong>Mid-run messages</strong>: what you send while the agent works is <a href="/docs/web-ui/#queued-commands-and-mid-run-messages">queued</a> and read at its next step; one tap brings your queued messages back to the input</li>
+<li><strong><a href="/docs/web-ui/#rewind">Rewind</a></strong>: search the timeline, edit a message or resume another branch</li>
 <li><strong><a href="/docs/mobile/">Native app</a></strong>: the iOS and Android shell around the web UI, with push notifications, a share sheet and passwords kept behind Face ID on iOS</li>
 <li><strong><a href="/docs/web-ui/#files-sent-by-the-agent">Artifacts</a></strong>: files the agent sends you stay reachable from the conversation</li>
 <li><strong>Voice input</strong>: dictate messages in the web UI, or call a conversation and get the minutes in it, with the transcript to download</li>
@@ -94,7 +96,7 @@
 <li><strong><a href="/docs/automation/#event-hooks">Wake on event</a></strong>: give an external system (CI, error tracker, mail watcher) its own webhook URL and let what it sends reach a session, or wait in an inbox for you to place it</li>
 <li><strong><a href="/docs/owners/">Project owners</a></strong>: a standing agent per codebase that keeps the project’s book, starts and directs its sessions, receives their reports and answers what the book or your instructions let it decide</li>
 <li><strong>AGENTS.md</strong>: project instructions discovered automatically from working directory; <code dir="auto">/reload</code> re-reads them in an open session</li>
-<li><strong>Multi-provider</strong>: Anthropic, OpenAI, xAI Grok and Meta (Muse Spark), with model aliases for quick switching, per-model <a href="/docs/cli/#thinking-levels">thinking levels</a> and an optional <a href="/docs/cli/#fast-mode">fast mode</a></li>
+<li><strong>Multi-provider</strong>: Anthropic, OpenAI, xAI Grok, Meta, <a href="/docs/configuration/#acp-agents">ACP agents</a> and <a href="/docs/configuration/#custom-models-and-openai-compatible-providers">OpenAI-compatible endpoints</a>, with model aliases for quick switching, per-model <a href="/docs/cli/#thinking-levels">thinking levels</a> and an optional <a href="/docs/cli/#fast-mode">fast mode</a></li>
 </ul>
 <div class="sl-heading-wrapper level-h2"><h2 id="how-it-works">How it works</h2><a class="sl-anchor-link" href="#how-it-works"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “How it works”</span></a></div>
 <ol>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Native app | Moa docs</title><link rel="canonical" href="https://letmoa.run/docs/mobile/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.png" type="image/png"/><meta name="generator" content="Astro v5.18.2"/><meta name="generator" content="Starlight v0.37.7"/><meta property="og:title" content="Native app"/><meta property="og:type" content="article"/><meta property="og:url" content="https://letmoa.run/docs/mobile/"/><meta property="og:locale" content="en"/><meta property="og:description" content="The iOS and Android app: pairing, push notifications, calls that ring, and sharing into moa."/><meta property="og:site_name" content="Moa docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="The iOS and Android app: pairing, push notifications, calls that ring, and sharing into moa."/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Native app | Moa docs</title><link rel="canonical" href="https://letmoa.run/docs/mobile/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.png" type="image/png"/><meta name="generator" content="Astro v5.18.2"/><meta name="generator" content="Starlight v0.37.7"/><meta property="og:title" content="Native app"/><meta property="og:type" content="article"/><meta property="og:url" content="https://letmoa.run/docs/mobile/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Get the iOS app or find the latest available Android APK. Pair your phone for notifications and calls."/><meta property="og:site_name" content="Moa docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Get the iOS app or find the latest available Android APK. Pair your phone for notifications and calls."/><script>
 	window.StarlightThemeProvider = (() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -77,17 +77,18 @@ interface from the server you pair it with, so updating moa updates what the app
 shows. The shell adds what a browser tab or an installed web app cannot give a
 phone: the whole screen on iOS, push notifications with the content encrypted
 end to end, a share sheet, a camera scanner for pairing and, on iOS, passwords kept
-behind Face ID. It is not <a href="https://github.com/e-aleixandre/moa/blob/main/docs/pulse.md">Pulse</a>, the voice companion, which is a
+behind Face ID. It is not <a href="https://github.com/e-aleixandre/moa/blob/v0.52.0/docs/pulse.md">Pulse</a>, the voice companion, which is a
 separate app.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="get-the-app">Get the app</h2><a class="sl-anchor-link" href="#get-the-app"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Get the app”</span></a></div>
 <ul>
 <li><strong>iOS:</strong> <a href="https://apps.apple.com/app/id6811558229">Moa on the App Store</a> (iOS 15.5 or later).</li>
-<li><strong>Android:</strong> download the APK from the
-<a href="https://github.com/e-aleixandre/moa/releases/latest">latest GitHub release</a>
-(Android 8, API 26, or later). It is not on Google Play and does not update
+<li><strong>Android:</strong> look for the most recent <code dir="auto">.apk</code> in
+<a href="https://github.com/e-aleixandre/moa/releases">GitHub Releases</a>. Not every
+server release includes one. The app requires Android 8 (API 26) or later.
+It is not on Google Play and does not update
 itself: install each new APK over the previous one.</li>
 </ul>
-<p>How to build and sign the apps is in <a href="https://github.com/e-aleixandre/moa/blob/main/mobile/README.md"><code dir="auto">mobile/README.md</code></a>.</p>
+<p>How to build and sign the apps is in <a href="https://github.com/e-aleixandre/moa/blob/v0.52.0/mobile/README.md"><code dir="auto">mobile/README.md</code></a>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="pairing">Pairing</h2><a class="sl-anchor-link" href="#pairing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Pairing”</span></a></div>
 <p>A new app asks to be paired before anything else. In the web UI open <strong>Settings →
 Devices → Pair a device…</strong> (or the palette’s <strong>Pair Pulse…</strong>), then scan the QR

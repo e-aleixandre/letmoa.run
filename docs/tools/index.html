@@ -265,11 +265,68 @@ and put its explanation in <code dir="auto">context</code>. One invocation may c
 questions, but a session can have <strong>only one invocation open at a time</strong>.
 Each question is limited to 4 KiB of text, 2,000 bytes of context and up to
 32 predefined options of 1 KiB each.</p>
+<p>A question that is a real decision can carry a <code dir="auto">case</code>, posted as the only
+question of its call and with a single choice. Everything in it is optional:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Holds</th></tr></thead><tbody><tr><td><code dir="auto">facts</code></td><td>What was checked: up to 12 <code dir="auto">text</code>, each with its <code dir="auto">source</code></td></tr><tr><td><code dir="auto">consequences</code></td><td>What follows from each option: one entry per option, in order</td></tr><tr><td><code dir="auto">recommended</code>, <code dir="auto">why</code></td><td>The exact text of one option, and the reason</td></tr><tr><td><code dir="auto">if_no_answer</code></td><td>What happens if nobody answers</td></tr><tr><td><code dir="auto">material</code></td><td>Up to 6 items to look at, each with a <code dir="auto">title</code> and a <code dir="auto">kind</code></td></tr></tbody></table>
+<p><code dir="auto">kind: "images"</code> takes <code dir="auto">images</code> (<code dir="auto">path</code>, <code dir="auto">name</code>, <code dir="auto">caption</code>), <code dir="auto">"page"</code> the
+<code dir="auto">path</code> of one self-contained HTML file, and <code dir="auto">"comparison"</code> 2-3 <code dir="auto">columns</code> and
+up to 16 <code dir="auto">rows</code> (<code dir="auto">label</code>, one of <code dir="auto">values</code> per column, <code dir="auto">better</code>). Files are
+<strong>copied when the question is posted</strong>, under the same workspace and deny
+rules as <code dir="auto">read</code>: up to 12 images (PNG, JPEG, WebP or GIF, 8 MB each) and 4
+pages (2 MB each), 32 MB in all. Changing or deleting the file later changes
+nothing. If one cannot be read, nothing is posted.</p>
+<p>Options must differ from each other. A <code dir="auto">case</code> that is not an object, a field
+it does not have or a fact without <code dir="auto">text</code> is an error that names the valid
+fields, never a question without them.</p>
+<p>An open question never changes. To correct it, post again with <code dir="auto">replaces</code> set
+to its ID: the old one closes and can no longer be answered, and what was said
+about it moves to the new one. A decision calls the user once at most: a call
+still scheduled keeps its time, and one that already rang or was refused is
+not made again for the new version.</p>
+<p>Before deciding, the user can ask about the question from
+<a href="/docs/web-ui/#questions-and-decisions">For you</a>. It arrives as a <code dir="auto">&#x3C;question_message></code> event
+with the <code dir="auto">question_id</code>; <code dir="auto">action: "reply"</code> with <code dir="auto">question_id</code> and <code dir="auto">text</code> answers
+beside the question. Neither message answers it or authorizes anything. A
+question takes up to 20 messages from the user and 40 replies of 4 KiB; with
+either spent, the user can only decide. If it
+closes unanswered, a message still queued is withdrawn; one the model is
+already reading is not.</p>
 <p>The result is a durable <code dir="auto">question_id</code>, not an answer. The later
 <code dir="auto">&#x3C;question_answer></code> event includes the original question, both timestamps and
 the responder. The agent gets a bounded current inventory on each request;
-<code dir="auto">action: "list"</code> reads the full open questions, and <code dir="auto">action: "withdraw"</code> with
-<code dir="auto">question_id</code> and <code dir="auto">reason</code> retires an obsolete one without granting approval.
+<code dir="auto">action: "list"</code> reads the open questions in full, with their case and the
+latest of what was said about them (cut past 24 and 12 KiB), and
+<code dir="auto">action: "withdraw"</code> with <code dir="auto">question_id</code> and <code dir="auto">reason</code> retires an obsolete one
+without granting approval.
 Open questions survive Stop, compaction, Start fresh and restarts; rewind
 invalidates questions whose origin left the active branch. <strong>Dismiss</strong> closes
 without answering or calling the model; Stop alone leaves the question open.</p>

@@ -90,6 +90,10 @@ whose working directory resolves to the codebase starts with the book’s
 index in its prompt, gets a read-only <code dir="auto">book</code> tool, and reports to the owner
 when its run ends, fails, or stops to ask. You can detach a session
 (yours or one the owner launched) (see <a href="#detaching-a-session">Detaching a session</a>).</li>
+<li><strong>A session keeps its owner when its directory goes away.</strong> The codebase
+key is recorded in the session when it is created and wins over the
+directory, so removing a merged worktree does not orphan its sessions.
+Sessions saved before the key was recorded are resolved by directory only.</li>
 <li><strong>The owner’s conversation is a normal session</strong> with <code dir="auto">kind: "owner"</code>,
 hidden from <code dir="auto">GET /api/sessions</code> unless <code dir="auto">?include=owners</code>. It cannot be
 deleted through the generic session route, and an inbox event reaches it only
@@ -304,13 +308,18 @@ finish them first. Open the owner’s conversation with <code dir="auto">/?sessi
 <p>Owners are a <strong>section of the sidebar’s list</strong>, not a mode of it. The segmented
 says how the sessions are ORDERED — Recent or By project — and an owner is not
 an ordering of your sessions, so it never became a third stop there.</p>
-<p>In <strong>Recent</strong> the column reads Owners · Needs attention · Active · Saved.
-Owners, Active and Saved fold away with the project group’s own mechanics
-(chevron, count kept on the folded heading) and the choice is persisted beside
-the folder accordion. Needs attention does not fold: it is a promotion, empty
-when nothing is wrong, and a collapsed alarm is an alarm you have chosen not to
-hear. A folded Owners heading gains one mark — the most urgent thing it is
-hiding, and nothing more.</p>
+<p>In <strong>Recent</strong> the column reads Owners · Needs attention · Active.
+Owners and Active fold away with the project group’s own mechanics (chevron,
+count kept on the folded heading) and the choice is persisted beside the folder
+accordion. Needs attention does not fold: it is a promotion, empty when nothing
+is wrong, and a collapsed alarm is an alarm you have chosen not to hear. A
+folded Owners heading gains one mark — the most urgent thing it is hiding, and
+nothing more.</p>
+<p>What is put away is one row each, the closed owners and the saved sessions. The
+row opens a screen of its own inside the column, with a filter and a way back.
+An owner that has been idle for over a week, with nothing waiting, unread or
+working, is <strong>dormant</strong>: it leaves the list for that same screen, and returns as
+soon as something needs a look.</p>
 <p>In <strong>By project</strong> the owner is the first row of its group, under the heading
 that has just named the project, with an <code dir="auto">owner</code> tag. There is no Owners
 section there: a row printed in a section and again inside its folder is the
@@ -332,25 +341,23 @@ An owner without an avatar gets a deterministic default derived from its
 <code dir="auto">codebase_key</code>, computed identically in <code dir="auto">pkg/owner/avatar.go</code> and
 <code dir="auto">components/Owners/avatar-identity.js</code>; it only ever picks from the first six
 shapes and the default tone, so adding shapes or tones never changes the face of
-an owner that never chose one. <code dir="auto">tone</code> is optional and absent means <code dir="auto">deep</code>, the
-body every owner had before tones existed: <code dir="auto">deep</code> is the colour one step deeper
-than the palette, <code dir="auto">dark</code> deeper still with the chroma kept up so it does not go
-brown, and <code dir="auto">pale</code> light, with the eyes drawn in ink instead of white. None of the
-axes ever carries state: the palette has no amber, red or green in it, because
-those are the product’s state dots, and every tone is one of the same eight hues.</p>
+an owner that never chose one. The default tone is <code dir="auto">deep</code>; <code dir="auto">dark</code> is more
+saturated and <code dir="auto">pale</code> lighter. All three have dark ink eyes. The stored shape
+IDs are stable even where the paper cut has changed: <code dir="auto">blob</code> is a speech
+bubble, <code dir="auto">bean</code> a heart, and <code dir="auto">bell</code> a cat. Picking or previewing a face does
+not migrate existing owners.</p>
 <p><strong>New owner proposes a face nobody has.</strong> Before you touch anything, the picker
 holds the combination no existing owner wears that stands furthest from all of
 them (a different shape counts most, then how far apart the two body colours
 are), with the project folder breaking ties. You can change any axis. With no
 owners yet, or with every combination taken, it falls back to the deterministic
 default.</p>
-<p>What moves with state is the eyes, and only the eyes, in every tone. Idle looks
-around, working narrows them on a point low and aside, asks opens them wider and
-looks straight at you, saved shuts them and dims the face. The faces are alive,
-in the list too: they blink, idle breathes, and asks gives a small nudge every
-few seconds. All of it runs on one shared timer that sleeps between events, each
-owner on its own slow rhythm, and nothing moves offscreen, in a hidden tab or
-under reduced motion.</p>
+<p>The folded corner rises like a blanket when an owner is closed. Idle eyes
+glance around, working eyes narrow on a point low and aside, and an owner
+asking for input looks straight at you with wide eyes. An error squeezes them
+shut (<code dir="auto">> &#x3C;</code>). Closed and errored faces hold still. The others blink and glance
+on one shared timer that sleeps between events, each owner on its own rhythm.
+Nothing moves offscreen, in a hidden tab or under reduced motion.</p>
 <p><code dir="auto">+ New owner</code> sits at the end of the section and opens a dialog (a bottom
 sheet on a phone), so the list it was launched from stays in view. <strong>Edit
 owner</strong>, in the owner’s Overview, renames it or changes its avatar.</p>

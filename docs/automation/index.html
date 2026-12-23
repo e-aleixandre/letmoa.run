@@ -184,9 +184,23 @@ unavailable (retry — see below).</p>
 <p>External events (a Sentry alert, a mail reply, a CI failure) reach moa through
 an inbound webhook, not the Automation API. Each source has its own secret in
 the URL; there is no bearer token and no CSRF header.</p>
+<p><strong>From the web UI</strong>, open <strong>Settings → Conversations → Hooks</strong>, or <strong>Events →
+Hooks</strong> (the Events button appears once an event has arrived). Add a hook by
+giving it a name and choosing where its events go, then <strong>Copy URL</strong> and paste it
+in the service that sends them. On a hook’s page you can change its destination
+and behavior without touching the URL, delete it, or <strong>Replace URL…</strong>, which
+generates a new secret and rejects the old URL from that moment. A hook whose
+destination is gone is marked in red with <strong>Fix</strong>. Changes apply to the next
+event, with no restart.</p>
+<p>If services reach Serve at another address than your browser does (a Funnel,
+see “Exposing the path” below), set <strong>Public address</strong> once: it is the origin put in
+front of the URLs you copy, stored as <code dir="auto">events.public_url</code>.</p>
+<p>From a terminal:</p>
 <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#89B4FA;--0fs:italic;--1:#1A57D1;--1fs:italic">moa</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">hooks</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">add</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">sentry-tienda</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">--project</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">/home/you/dev/tienda</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">--when-none</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">create</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">--model</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">terra</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--0fs:italic;--1:#5D5F6E;--1fs:italic"># prints:</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--0fs:italic;--1:#5D5F6E;--1fs:italic"># Hook URL path (contains the secret; store it in the provider now):</span></div></div><div class="ec-line"><div class="code"><span style="--0:#9399B2;--0fs:italic;--1:#5D5F6E;--1fs:italic"># /hooks/sentry-tienda/&#x3C;secret></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="moa hooks add sentry-tienda --project /home/you/dev/tienda --when-none create --model terra"><div></div></button></div></figure></div>
 <p><code dir="auto">moa hooks list</code> shows the path with the secret masked (<code dir="auto">--show-secrets</code> to
-print it). <code dir="auto">moa hooks rm &#x3C;source></code> deletes the source.</p>
+print it). <code dir="auto">moa hooks rm &#x3C;source></code> deletes the source. <code dir="auto">moa hooks add</code> on an
+existing source replaces it, secret included; edit it in the web UI to keep its
+URL.</p>
 <p>The provider POSTs any JSON (or text) body to that path. Unknown source or
 wrong secret → <code dir="auto">404</code>. Once stored, the reply is always <code dir="auto">200</code>:</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#9399B2;--1:#5D5F6E">{</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">id</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"ev_9f2…"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">state</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#A6E3A1;--1:#2C6E1E">"routed"</span><span style="--0:#9399B2;--1:#5D5F6E">,</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#89B4FA;--1:#1A57D1">created</span><span style="--0:#9399B2;--1:#5D5F6E">"</span><span style="--0:#9399B2;--1:#5D5F6E">:</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#FAB387;--1:#A54107">true</span><span style="--0:#CDD6F4;--1:#4C4F69"> </span><span style="--0:#9399B2;--1:#5D5F6E">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{ &#x22;id&#x22;: &#x22;ev_9f2…&#x22;, &#x22;state&#x22;: &#x22;routed&#x22;, &#x22;created&#x22;: true }"><div></div></button></div></figure></div>
@@ -257,6 +271,11 @@ pretty-printed JSON (or the raw text), capped at 256 KiB.</p>
 
 
 <table><thead><tr><th>target</th><th>open sessions</th><th>result</th></tr></thead><tbody><tr><td><code dir="auto">session:id</code></td><td>live, not error, not waiting on a permission</td><td>deliver</td></tr><tr><td><code dir="auto">session:id</code></td><td>missing / error / permission</td><td>inbox + push</td></tr><tr><td><code dir="auto">owner:id|name</code></td><td>idle</td><td>deliver to the owner’s conversation</td></tr><tr><td><code dir="auto">owner:id|name</code></td><td>busy</td><td><code dir="auto">autorun: true</code> steers it; <code dir="auto">autorun: false</code> (default) inbox + push (<code dir="auto">session_busy</code>)</td></tr><tr><td><code dir="auto">owner:id|name</code></td><td>unavailable</td><td>inbox + push (<code dir="auto">owner_unavailable</code>)</td></tr><tr><td><code dir="auto">project</code></td><td>1</td><td>deliver</td></tr><tr><td><code dir="auto">project</code></td><td>0</td><td><code dir="auto">when_none</code>: inbox, or create with <code dir="auto">create.*</code> then deliver</td></tr><tr><td><code dir="auto">project</code></td><td>>1</td><td><code dir="auto">when_many</code>: inbox, or latest <code dir="auto">Updated</code></td></tr><tr><td><code dir="auto">inbox</code></td><td>—</td><td>inbox</td></tr></tbody></table>
+<p>The web UI and <code dir="auto">moa hooks add --owner</code> store the owner’s ID. A name written by
+hand in the file also works; before an owner is renamed, or another one takes that
+name, moa replaces it with the ID so the hook keeps its destination. If it cannot
+save the file, for instance because another setting in it is wrong, it says which
+hooks are affected and leaves the owner as it was.</p>
 <p>“Open” means live in Serve — not saved on disk, not in error, not waiting on a
 permission. A busy session is still open. With <code dir="auto">autorun: true</code> the event steers
 it; with <code dir="auto">autorun: false</code> (the default) a busy or queued session leaves the
@@ -286,6 +305,9 @@ copy.</p>
 on ordinary browser authentication. <code dir="auto">model</code> and <code dir="auto">thinking</code> are optional
 overrides: a session created from an event otherwise uses the source’s own
 <code dir="auto">create.model</code> / <code dir="auto">create.thinking</code>, falling back to Moa’s defaults.</p>
+<p>When the hook of a waiting event has no destination for it, choosing an owner asks
+whether to send <strong>Only this one</strong> or <strong>This and future ones</strong>; the second also
+makes that owner the hook’s destination.</p>
 <p>Routing by hand <strong>always starts a turn</strong>, whatever the source’s <code dir="auto">autorun</code> says:
 choosing a destination for an event is itself the instruction to act on it, and
 <code dir="auto">autorun</code> governs unattended delivery only. Only an event still in state <code dir="auto">new</code>
@@ -303,6 +325,11 @@ If the destination has gone away, the event is still readable.
 This is separate from <a href="/docs/web-ui/#for-you">For you</a>, which collects questions,
 news and task requests. The rename does not change the <code dir="auto">inbox</code> routing token,
 <code dir="auto">pending_reason</code> values or <code dir="auto">/api/events</code> routes.</p>
+<p><strong>Managing hooks over HTTP</strong> is reserved to the owner’s browser and paired
+devices, like provider sign-ins: <code dir="auto">GET</code> and <code dir="auto">POST /api/event-hooks</code>, <code dir="auto">PATCH</code> and
+<code dir="auto">DELETE /api/event-hooks/{name}</code>, <code dir="auto">POST /api/event-hooks/{name}/rotate</code> and
+<code dir="auto">POST /api/event-hooks/{name}/url</code>. Only the last one returns a secret. Changes
+carry the <code dir="auto">revision</code> from the list and answer <code dir="auto">409</code> if the hook changed since.</p>
 <p><strong>Exposing the path.</strong> Keep Serve itself private and expose only <code dir="auto">/hooks</code> to
 the provider. With Tailscale Funnel, for example, mount just that prefix on a
 second port:</p>
